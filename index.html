@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>281 More MPs, Same ₹5 Crore</title>
+<meta name="description" content="India is set to add about 281 Lok Sabha seats. Each new MP gets the same ₹5 crore development fund, frozen since 2011. A political-economy case built only on government and PRS data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a contrarian op-ed with a graphics desk behind it; blunt claims, every number sourced.
+   IDEA: a parliamentary seating chart: rows of seats that grow while the purse beside them stays fixed.
+   PICTURE: 824 seat dots, the 281 new ones in saffron, beside one unchanged ₹5 crore bar.
+   COLOUR and TYPE: Lok Sabha green dominant, saffron accent for new seats and MPLADS, ochre support; Mukta.
+   LAYOUT: hero with seat picture, four numbers, the frozen-fund chart, scale bars, calculator, argument, rebuttals, fixes, sources. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1714);--panel:light-dark(#f2f6f3,#13211d);--ink:light-dark(#13201b,#e8efe9);--mute:light-dark(#56645e,#9fb0a8);--line:light-dark(#d6dfda,#28392f);
+--band:light-dark(#0f5c45,#0f3a2d);--green:light-dark(#0f5c45,#5cc49a);--mpl:light-dark(#e2632b,#ff8a4c);--och:light-dark(#b9802a,#e0b058)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+header.band{background:var(--band);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.04;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,32px);line-height:1.1;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;margin:0 0 4px;line-height:1.25}
+.lede{font-size:18px;opacity:.94;max-width:58ch;margin:0}
+.seats{position:relative;aspect-ratio:1.55;width:100%}
+.seats svg{width:100%;height:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:8px;opacity:.95}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.stat{background:rgba(255,255,255,.1);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:800;white-space:nowrap}
+.stat.hot b{color:#ffb38a}.stat span{font-size:14px;opacity:.92}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+header sup a{color:#ffd2bd}
+sup a{text-decoration:none;font-size:11px;font-weight:600}
+.note{font-size:14px;color:var(--mute)}
+.fig{position:relative;height:360px;margin-top:8px}.fig>canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.fig .fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);background:var(--panel);border-radius:10px;padding:20px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,44px)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:12px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:15px}
+.bar .tr{background:var(--panel);border-radius:6px;height:26px;overflow:hidden}.bar .fl{height:100%;background:var(--green);border-radius:6px;min-width:3px}
+.bar.m .fl{background:var(--mpl)}.bar .v{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 6.5em}.bar .tr{grid-column:1/-1;order:3}}
+.calc{background:var(--panel);border-radius:12px;padding:clamp(16px,3vw,28px)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:end;margin:10px 0 18px}
+.ctrl .lb{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Mukta,sans-serif;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);color:var(--bg);border-color:var(--green)}
+input[type=range]{width:240px;height:44px;margin:0;accent-color:var(--mpl)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--mpl);outline-offset:2px}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.out{grid-template-columns:minmax(0,1fr)}}
+.out div{background:var(--bg);border-radius:10px;padding:14px 16px}
+.out b{display:block;font-size:clamp(24px,2.8vw,32px);line-height:1.08;font-weight:800;white-space:nowrap}
+.out b.o{color:var(--mpl)}.out span{font-size:14.5px;color:var(--mute)}
+.verdict{margin:16px 0 0;font-size:17px}
+.args{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+@media(max-width:760px){.args{grid-template-columns:minmax(0,1fr)}}
+.arg{border-top:4px solid var(--green);padding-top:10px}
+.arg p{margin:6px 0 0}
+.rb{display:grid;gap:14px;margin-top:14px}
+.rb details{background:var(--panel);border-radius:10px;padding:14px 18px}
+.rb summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none;min-height:28px}
+.rb summary::before{content:"+ ";color:var(--mpl)}.rb details[open] summary::before{content:"− "}
+.rb p{margin:8px 0 0;max-width:80ch}
+.fix{counter-reset:f;display:grid;gap:14px;margin-top:14px;padding:0;list-style:none}
+.fix li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px}
+.fix li::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--mpl);color:#fff;font-weight:800}
+.fix p{margin:2px 0 0}
+.honest{border-left:5px solid var(--och);background:var(--panel);padding:14px 20px;border-radius:6px}
+ol.src{font-size:14px;color:var(--mute);padding-left:2.4em}ol.src li{margin-bottom:4px}
+a{color:var(--green)}
+footer{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div class="hero">
+<div>
+<h1>India is about to add 281 MPs. Each will get the same ₹5 crore to spend, frozen since 2011.</h1>
+<p class="lede">The constitutional amendment Parliament passed on 1 and 3 December 2026 expands the Lok Sabha by half once the states ratify it and seats are redrawn<sup><a href="#p1">1</a></sup>. It adds seats, salaries and pensions. It adds no development money to any MP's control, and the fund each MP already has has lost half its value. That is representation without resources.</p>
+</div>
+<figure style="margin:0">
+<div class="seats" id="seats" role="img" aria-label="824 seats in a hemicycle: 543 existing in white, 281 new in saffron"></div>
+<div class="legend"><span><i style="background:#fff"></i>543 seats today</span><span><i style="background:#ffb38a"></i>281 new seats (to about 824)</span></div>
+</figure>
+</div>
+<div class="stats">
+<div class="stat hot"><b>+281</b><span>New Lok Sabha seats: each state's share rises 50%, to about 824 (cap 850)<sup><a href="#p1">1</a></sup></span></div>
+<div class="stat"><b>₹5 cr</b><span>MPLADS per MP per year: unchanged since 2011–12, fixed to 2030–31, “no proposal” to raise it<sup><a href="#p3">3</a></sup></span></div>
+<div class="stat hot"><b>−52%</b><span>Real value lost by that ₹5 crore since 2011–12, measured with the government's own inflation index<sup><a href="#p4">4</a></sup></span></div>
+<div class="stat"><b>0.05%</b><span>MPLADS as a share of Union spending per constituency (₹5 cr of ₹9,848 cr)<sup><a href="#p5">5</a></sup></span></div>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>MPs' pay is protected from inflation by law. Their development fund is not.</h2>
+<p class="note">Real value, 2011–12 = 100. Since 2018 the law has raised MP salary and pension every five years in line with the Cost Inflation Index; the next rise is due 1 April 2028<sup><a href="#p11">11</a></sup>. MPLADS has no such rule. Until 2018 both were frozen in cash terms, so the lines overlap. The 2020–21 drop is the Covid suspension<sup><a href="#p13">13</a></sup>.</p>
+<div class="fig"><canvas id="erosion" role="img" aria-label="Line chart: MP salary real index vs MPLADS real index, 2011-12 to 2026-27"></canvas></div>
+</div>
+<div>
+<h2>How big is ₹5 crore?</h2>
+<p class="note">Money per Lok Sabha constituency per year, ₹ crore.</p>
+<div class="bars" id="bars"></div>
+<p class="note" style="margin-top:14px">Union spending (₹53.47 lakh crore, BE 2026–27) works out to ₹9,848 crore per constituency, too large to draw on this scale. MPLADS is 0.05% of it<sup><a href="#p5">5</a></sup>. Local-body grants are the 16th Finance Commission's ₹7.91 lakh crore for 2026–31, divided by five years and 543 constituencies<sup><a href="#p6">6</a></sup>.</p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>What expansion buys, and what the same money could buy instead</h2>
+<p class="note">Move the slider to set the number of seats. Running cost per new seat uses the Lok Sabha budget for 2026–27<sup><a href="#p2">2</a></sup>: the Members line (₹0.77 crore per MP) as a floor, or the whole Lok Sabha budget per seat (₹1.86 crore) if the Secretariat grows in step.</p>
+<div class="calc">
+<div class="ctrl">
+<div><label class="lb" for="seatsIn">Lok Sabha seats: <b id="seatsV"></b></label><input id="seatsIn" type="range" min="543" max="850" step="1" value="824"></div>
+<div><span class="lb" id="lbB">Running cost per new seat</span><div class="seg" id="basis" role="group" aria-labelledby="lbB"></div></div>
+</div>
+<div class="out" id="out"></div>
+<p class="verdict" id="verdict"></p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>The argument</h2>
+<div class="args">
+<div class="arg"><h3>1. MPs' discretion is a rounding error</h3><p>Each MP directs ₹5 crore a year: 1.7% of what local bodies in the same constituency receive, and 0.05% of Union spending there<sup><a href="#p5">5</a>,<a href="#p6">6</a></sup>. Adding MPs adds no money to that ₹5 crore. It only adds more MPs, each with the same small amount.</p></div>
+<div class="arg"><h3>2. The fund is shrinking while pay is protected</h3><p>MPLADS has lost 52% of its real value since 2011–12. MP salary is up 19% in real terms, and the law guarantees it keeps pace with inflation<sup><a href="#p4">4</a>,<a href="#p11">11</a>,<a href="#p12">12</a></sup>. The state has protected the cost of representing people. It has not protected the fund meant to serve them.</p></div>
+<div class="arg"><h3>3. The House isn't short of members. It's short of time.</h3><p>The 17th Lok Sabha sat 274 days in five years, the fewest of any full-term House. It sent 16% of bills to committees, passed 35% after less than an hour of debate, and voted about 80% of the budget without discussion<sup><a href="#p7">7</a></sup>. With 824 members sharing the same days, each MP gets about a third less floor time.</p></div>
+<div class="arg"><h3>4. Expansion is a fixed cost with no added capacity</h3><p>About 281 more salaries and allowances, and 281 more lifelong pensions of at least ₹31,000 a month that rise with inflation<sup><a href="#p11">11</a>,<a href="#p12">12</a></sup>. Every rupee of new MPLADS that expansion creates carries 15 to 37 paise of running cost. Raising the fund for existing MPs carries none.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>The best objections, answered</h2>
+<div class="rb">
+<details open><summary>“Each MP now represents too many people.”</summary>
+<p><b>True, and it is the strongest case for expansion.</b> At the 2011 Census, 543 seats meant about 22.3 lakh people per MP; 824 seats would bring that to about 14.7 lakh<sup><a href="#p8">8</a></sup>. But a smaller constituency doesn't give an MP more to spend, more days in the House, or more power over the budget. If closer representation is the aim, it has to come with the means to act on it. Otherwise it is more MPs each sitting in the same 55-day year.</p></details>
+<details><summary>“MPs' real power is influence over big schemes, not MPLADS.”</summary>
+<p><b>Then that influence should be visible, and it largely isn't.</b> MPs' formal lever over central schemes in their districts is the DISHA monitoring committee, which is meant to meet every quarter. In Uttar Pradesh's 75 districts, that is 300 meetings a year; 124 were held in 2023–24<sup><a href="#p10">10</a></sup>. Oversight is not discretion. And oversight capacity grows with staff, data and committee time, not with seat count.</p></details>
+<details><summary>“Expansion raises MPLADS per citizen, so it is a development win.”</summary>
+<p><b>It does: about ₹1,405 crore a year more in total, spread over smaller constituencies.</b> But that money comes bundled with ₹216–522 crore a year of running costs and new lifelong pensions. The same ₹1,405 crore could simply be added to the existing 543 MPs' funds (₹7.6 crore each) at no overhead. Or, better, it could go to panchayats and municipalities, which already handle ₹292 crore per constituency a year<sup><a href="#p6">6</a></sup>.</p></details>
+<details><summary>“MPLADS shouldn't exist at all: legislators shouldn't spend money.”</summary>
+<p><b>A serious view, and it cuts against expansion even harder.</b> If MPs are meant to legislate and scrutinise, the case for more of them rests on House capacity, and that capacity is currently unused (point 3). If MPs are meant to deliver locally, they need resources. Expansion as designed does neither. It adds members without adding sitting time or money.</p></details>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div>
+<h2>What to do instead</h2>
+<ol class="fix">
+<li><div><h3>Index MPLADS the way pay is indexed</h3><p>Apply the same five-yearly CII rule that Sections 3(2) and 8A(1A) apply to MP pay<sup><a href="#p11">11</a></sup>. Restoring the 2011 real value (₹10.4 crore) for 543 MPs costs about ₹2,950 crore a year.</p></div></li>
+<li><div><h3>Fund function before headcount</h3><p>Make any expansion conditional on a minimum number of sitting days, mandatory committee referral of bills, and research staff for every MP. Without these, more seats only divide the same time more ways.</p></div></li>
+<li><div><h3>Send development money where delivery happens</h3><p>Route new money through local bodies, with MPs in an oversight role through DISHA. Local bodies already receive about 58 times the MPLADS amount per constituency<sup><a href="#p6">6</a></sup>.</p></div></li>
+<li><div><h3>Publish the bill's cost</h3><p>PRS's summary of the 132nd Amendment Bill notes no cost estimate<sup><a href="#p1">1</a></sup>. A 50% bigger House should come with a financial memorandum covering salaries, pensions, the Secretariat and housing.</p></div></li>
+</ol>
+</div>
+<div>
+<h2>What this page does not claim</h2>
+<div class="honest">
+<p><b>MPs do not cost more than their fund.</b> An MP costs ₹0.77–1.86 crore a year against ₹5 crore of MPLADS, and about ₹4.35 crore is actually released<sup><a href="#p2">2</a>,<a href="#p13">13</a></sup>. Over a six-term career with pension, cost reaches about 71% of the frozen fund in today's rupees. The gap is closing because pay is indexed and MPLADS is not.</p>
+<p><b>Releases have not collapsed.</b> They ran at 80–92% of entitlement in every Lok Sabha since 2004<sup><a href="#p13">13</a>,<a href="#p14">14</a></sup>.</p>
+<p><b>The chamber has room.</b> The new Lok Sabha chamber seats 888<sup><a href="#p9">9</a></sup>, so expansion needs no new hall. Housing and Secretariat costs are not officially estimated, so they are left out of the calculator, which therefore understates the cost.</p>
+<p class="note" style="margin-bottom:0">The underlying year-by-year data and a 1–6-term lifetime model are in the <a href="https://claude.ai/artifact/KysVZgHmXP2etRzJMtyxVr">look-back dashboard</a>.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 id="sources">Sources: government and PRS Legislative Research only</h2>
+<ol class="src">
+<li id="p1">PRS Bill Track, The Constitution (132nd Amendment) Bill, 2026: cap raised from 550 to 850; each state's and UT's seats up 50% at the next delimitation (about 824); passed by Lok Sabha 1 Dec and Rajya Sabha 3 Dec 2026; no cost estimate shown. <a href="https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026">prsindia.org</a></li>
+<li id="p2">Union Budget 2026–27, Demand No. 81 (Lok Sabha): ₹1,009 crore total, of which Members ₹416.45 crore. <a href="https://www.indiabudget.gov.in/doc/eb/sbe81.pdf">indiabudget.gov.in</a></li>
+<li id="p3">Lok Sabha Unstarred Q.484, 22 Jul 2026 (MoSPI): MPLADS continued for 2026–27 to 2030–31 at ₹5 crore a year; “no proposal under consideration to revise or enhance”. <a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU484_XMOGnF.pdf">sansad.in</a></li>
+<li id="p4">CBDT Cost Inflation Index: 184 (2011–12) to 384 (2026–27), so ₹5 crore today is worth ₹2.40 crore in 2011–12 rupees. <a href="https://www.incometaxindia.gov.in/w/cost-inflation-index-3">incometaxindia.gov.in</a></li>
+<li id="p5">PRS, Union Budget 2026–27 Analysis: total expenditure ₹53,47,315 crore. <a href="https://prsindia.org/budgets/parliament/union-budget-2026-27-analysis">prsindia.org</a></li>
+<li id="p6">PRS, Report Summary of the 16th Finance Commission (2026–31): grants to local bodies ₹7,91,493 crore (rural ₹4,35,236 crore, urban ₹3,56,257 crore). <a href="https://prsindia.org/policy/report-summaries/report-of-the-16th-finance-commission-for-2026-31">prsindia.org</a></li>
+<li id="p7">PRS Vital Stats, Functioning of the 17th Lok Sabha: 274 sittings; 16% of bills referred to committees; 35% passed after under an hour of debate; about 80% of the budget voted without discussion. <a href="https://prsindia.org/parliamenttrack/vital-stats/functioning-of-the-17th-lok-sabha">prsindia.org</a></li>
+<li id="p8">National Portal of India: Census 2011 population 1,210.9 million. <a href="https://knowindia.india.gov.in/profile/population.php">knowindia.india.gov.in</a></li>
+<li id="p9">New India Samachar (PIB), 16–30 Jun 2023, p.20: new Lok Sabha chamber seats 888. <a href="https://newindiasamachar.pib.gov.in/WriteReadData/flipbook/2023/Jun/2nd/English/files/basic-html/page20.html">pib.gov.in</a></li>
+<li id="p10">Lok Sabha Unstarred Q.1895, 11 Mar 2025 (Rural Development): DISHA district meetings due quarterly; meetings held in Uttar Pradesh's 75 districts in 2023–24 total 124. <a href="https://eparlib.sansad.in/bitstream/123456789/3012340/1/AU1895_wUyqDE.pdf">sansad.in</a></li>
+<li id="p11">Ministry of Parliamentary Affairs, Salary, Allowances and Pension of MPs Act, 1954: s.3(2) and s.8A(1A), five-yearly CII revision from 1 Apr 2023; s.8A pension. <a href="https://www.mpa.gov.in/sites/default/files/MSAACT_0.pdf">mpa.gov.in</a></li>
+<li id="p12">DD News (Prasar Bharati) on the MoPA notification of Mar 2025: salary ₹1,24,000, pension ₹31,000 a month, effective 1 Apr 2023. <a href="https://ddnews.gov.in/en/govt-increases-salaries-allowances-and-pensions-of-mps/">ddnews.gov.in</a></li>
+<li id="p13">Lok Sabha Unstarred Q.4517 (20 Aug 2025), Q.730 (7 Feb 2024), Q.2377 (26 Dec 2018): MPLADS releases by year; average of 87% of the ₹3,950 crore allocation over 2014–15 to 2024–25; scheme not operated in 2020–21. <a href="https://eparlib.sansad.in/bitstream/123456789/2996263/1/AU4517_XZoTZM.pdf">Q.4517</a> · <a href="https://eparlib.nic.in/bitstream/123456789/2974672/1/AU730.pdf">Q.730</a> · <a href="https://eparlib.nic.in/bitstream/123456789/802929/1/AU2377.pdf">Q.2377</a></li>
+<li id="p14">MoSPI, MPLADS Annual Report 2016–17: entitlement history and releases from 1993–94. <a href="https://mplads.gov.in/mplads/uploadedfiles/MPLADSAnnualReport2016-2017_284.pdf">mplads.gov.in</a></li>
+</ol>
+<footer><p>Figures are per year at 2026–27 rates unless stated. The calculator counts running costs and MPLADS only; it leaves out housing, Secretariat expansion and security, which have no official estimate. Built December 2026.</p></footer>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+{
+const ER=[["2011-12",100,100],["2012-13",92,92],["2013-14",83.6,83.6],["2014-15",76.7,76.7],["2015-16",72.4,72.4],["2016-17",69.7,69.7],["2017-18",67.6,67.6],["2018-19",65.7,131.4],["2019-20",63.7,127.3],["2020-21",0,85.6],["2021-22",23.2,116.1],["2022-23",55.6,111.2],["2023-24",52.9,131.1],["2024-25",50.7,125.7],["2025-26",48.9,121.4],["2026-27",47.9,118.8]];
+const NOW=543,MPL=5,MEM=416.45/543,WHOLE=1009/543,PEN=31000*12/1e7,LB=791493/5/543;
+const st={seats:824,b:0};
+const probe=document.createElement("i");probe.style.display="none";document.body.appendChild(probe);
+const css=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color;};
+const crf=x=>x>=100?Math.round(x).toLocaleString("en-IN"):x.toFixed(x<10?2:1);
+function seats(){const el=document.getElementById("seats"),N=st.seats,W=620,H=400,cx=W/2,cy=H-14;
+  const rows=12,r0=110,r1=300,circ=[];let tot=0;for(let i=0;i<rows;i++){const r=r0+(r1-r0)*i/(rows-1);circ.push(r);tot+=r;}
+  const pts=[];circ.forEach(r=>{const n=Math.round(N*r/tot);for(let j=0;j<n;j++){const a=Math.PI*(j+.5)/n;pts.push([a,cx-r*Math.cos(a),cy-r*Math.sin(a)]);}});
+  pts.sort((p,q)=>p[0]-q[0]);while(pts.length>N)pts.pop();
+  const rr=Math.max(3.2,Math.min(6.5,150/Math.sqrt(N)));
+  const newIdx=new Set();const extra=N-NOW;if(extra>0){const step=N/extra;for(let k=0;k<extra;k++)newIdx.add(Math.floor(k*step+step/2));}
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`+pts.map((p,i)=>`<circle cx="${p[1].toFixed(1)}" cy="${p[2].toFixed(1)}" r="${rr}" fill="${newIdx.has(i)?"#ffb38a":"#ffffff"}" opacity="${newIdx.has(i)?1:.92}"/>`).join("")+
+  `<text x="${cx}" y="${cy-40}" text-anchor="middle" fill="#fff" font-family="Mukta,sans-serif" font-weight="800" font-size="54">${N}</text><text x="${cx}" y="${cy-12}" text-anchor="middle" fill="#fff" opacity=".85" font-family="Mukta,sans-serif" font-size="17">seats · ₹5 cr each, unchanged</text></svg>`;}
+function bars(){const items=[["Grants to local bodies",LB,""],["MPLADS (the MP's own fund)",MPL,"m"],["Whole Lok Sabha budget per seat",WHOLE,""],["Members line per MP",MEM,""]];const max=LB;
+  document.getElementById("bars").innerHTML=items.map(([l,v,c])=>`<div class="bar ${c}"><span>${l}</span><div class="tr"><div class="fl" style="width:${Math.max(.6,v/max*100)}%"></div></div><span class="v">₹${crf(v)} cr</span></div>`).join("");}
+function seg(){const el=document.getElementById("basis");el.innerHTML=[["Members line ₹0.77 cr",0],["Whole Lok Sabha ₹1.86 cr",1]].map(([t,i])=>`<button type="button" data-i="${i}" aria-pressed="${st.b===i}">${t}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest("button");if(b){st.b=+b.dataset.i;calc();}};}
+function calc(){seg();const add=st.seats-NOW,per=st.b?WHOLE:MEM,run=add*per,mp=add*MPL,pen=add*PEN,pop=1210.9e6/st.seats/1e5,time=(1-NOW/st.seats)*100;
+  document.getElementById("seatsV").textContent=`${st.seats} (${add>=0?"+":""}${add})`;
+  const out=add<=0?[["₹0 cr","No new seats, no new cost",""],["₹5 cr","MPLADS per MP, unchanged",""],[`${pop.toFixed(1)} lakh`,"People per MP (Census 2011)",""]]:[
+    [`₹${crf(run)} cr`,`a year in running costs for ${add} new MPs`,"o"],
+    [`₹${crf(mp)} cr`,`a year in new MPLADS, but still ₹5 cr per MP`,""],
+    [`${Math.round(run/mp*100)} paise`,`of running cost for every ₹1 of new MPLADS`,"o"],
+    [`₹${crf(pen)} cr`,`a year in minimum pensions once this cohort retires, rising with inflation`,""],
+    [`${pop.toFixed(1)} lakh`,`people per MP (2011 Census), down from 22.3 lakh`,""],
+    [`−${Math.round(time)}%`,`floor time per MP, if the House sits the same number of days`,"o"]];
+  document.getElementById("out").innerHTML=out.map(([b,s,c])=>`<div><b class="${c}">${b}</b><span>${s}</span></div>`).join("");
+  document.getElementById("verdict").innerHTML=add<=0?"Move the slider to see what an expansion costs.":
+    `<b>The alternative:</b> spend the same ₹${crf(run+mp)} crore a year on the existing 543 MPs' funds instead, and each would get <b>₹${(MPL+(run+mp)/NOW).toFixed(2)} crore</b>, with no new salaries, pensions or seats.`;
+  seats();}
+let ch;function chart(){if(typeof Chart==="undefined"){document.getElementById("erosion").parentNode.insertAdjacentHTML("beforeend",'<div class="fb">Chart library did not load. MPLADS real value: 100 in 2011–12, 47.9 in 2026–27. MP salary: 118.8.</div>');return;}
+  const g=css("--green"),m=css("--mpl"),mu=css("--mute"),ln=css("--line"),small=innerWidth<520;
+  Chart.defaults.color=mu;Chart.defaults.font.family="Mukta, system-ui, sans-serif";Chart.defaults.borderColor=ln;
+  if(ch)ch.destroy();
+  ch=new Chart(document.getElementById("erosion"),{type:"line",data:{labels:ER.map(r=>r[0]),datasets:[
+    {label:"MP salary",data:ER.map(r=>r[2]),borderColor:g,backgroundColor:g,borderWidth:3.5,pointRadius:0,stepped:"before"},
+    {label:"MPLADS",data:ER.map(r=>r[1]),borderColor:m,backgroundColor:m,borderWidth:3.5,pointRadius:0,stepped:"before"}]},
+    options:{maintainAspectRatio:false,animation:{duration:matchMedia("(prefers-reduced-motion: reduce)").matches?0:500},interaction:{mode:"index",intersect:false},
+      plugins:{legend:{position:"bottom",labels:{boxWidth:14}},tooltip:{callbacks:{label:x=>`${x.dataset.label}: ${x.raw}`}}},
+      scales:{x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:small?4:8}},y:{min:0,suggestedMax:140,title:{display:!small,text:"Real value, 2011–12 = 100"}}}}});}
+document.getElementById("seatsIn").addEventListener("input",e=>{st.seats=+e.target.value;calc();});
+new MutationObserver(chart).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",chart);
+let ws=innerWidth<520;addEventListener("resize",()=>{const s=innerWidth<520;if(s!==ws){ws=s;chart();}});
+bars();calc();chart();
+}
+</script>
+</body>
+</html>
