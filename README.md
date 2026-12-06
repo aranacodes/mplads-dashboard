@@ -1,25 +1,24 @@
-# 281 more MPs, same ₹5 crore
+# Lok Sabha expansion and the development funds of MPs
 
-A one-page dashboard on the Lok Sabha expansion and the MP Local Area Development Scheme (MPLADS).
+A research brief with an interactive dashboard, December 2026.
 
-The Constitution (132nd Amendment) Bill, 2026 raises the Lok Sabha cap to 850, which takes the House to about 824 seats. Each new MP gets a salary, allowances and a pension that the law indexes to inflation, and the same ₹5 crore development fund, unchanged since 2011-12 and continued at that level to 2030-31, which has lost about half its real value.
+The brief examines what an Indian MP costs the public over a career and compares it with the development money the MP controls through the MP Local Area Development Scheme (MPLADS). The Constitution (132nd Amendment) Bill, 2026 raises the cap on Lok Sabha seats to 850, which would take the House to about 824 members. MPLADS stays at ₹5 crore a year per MP, the level set in 2011-12, while MP pay and pensions are revised every five years in line with the Cost Inflation Index.
 
-The page covers:
+## Contents
 
-- an MP's lifetime cost over one to six terms, with pension, against the MPLADS they direct (interactive)
-- MP pay vs MPLADS in real terms since 2011-12, using the Cost Inflation Index
-- how small ₹5 crore is next to other money spent in each constituency
-- a calculator for the yearly cost of expansion
-- four other ways to spend the same money, compared on value for money
-- the strongest objections, answered, and what to do instead
-- what the page does not claim
+1. The question
+2. Data and method
+3. Findings: lifetime cost of an MP against MPLADS (interactive), erosion of MPLADS relative to indexed pay, MPLADS within total constituency spending, the annual cost of expansion, and the opportunity cost of the same funds
+4. Counterarguments
+5. Recommendations
+6. Limitations
 
 ## Sources
 
-Official government data and PRS Legislative Research only. The full list, with links, is at the bottom of the page.
+Government of India data and PRS Legislative Research only. The full numbered reference list is at the end of the brief.
 
-## Run it
+## Viewing
 
-Open `index.html` in a browser. It loads Chart.js 4.4.1 from cdnjs; nothing else.
+Open `index.html` in a browser. The page loads Chart.js 4.4.1 from cdnjs and nothing else.
 
-To publish with GitHub Pages: Settings → Pages → Build and deployment → Deploy from a branch → `main`, `/ (root)`.
+To publish with GitHub Pages: Settings, then Pages, then Deploy from a branch, with `main` and `/ (root)`.
