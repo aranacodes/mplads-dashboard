@@ -13,7 +13,7 @@ The analysis answers four sub-questions, each matched to one part of the dashboa
 3. Why has the gap narrowed since 2011? (MP pay indexed to inflation by statute since 2018; MPLADS fixed in cash since 2011-12)
 4. What does the Lok Sabha expansion add to each side, and what else could the same money buy?
 
-The comparison matters for what it reveals about allocation. Both quantities are set by Parliament: the cost of maintaining members is protected against inflation by law, while the only budget an MP directs personally is not. The Constitution (132nd Amendment) Bill, 2026 adds about 281 seats on the same terms.
+The comparison matters for what it reveals about allocation. Both quantities are decided at the Union level, MP pay by Act of Parliament and MPLADS by the Union government. The cost of maintaining members is protected against inflation by law, while the only budget an MP directs personally is not. The Constitution (132nd Amendment) Bill, 2026 adds about 281 seats on the same terms.
 
 ## Key result
 
