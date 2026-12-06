@@ -1,0 +1,18 @@
+parameter,value,unit,source_id,note
+seats_now,543,seats,S1,Current Lok Sabha strength
+seats_after_delimitation,824,seats,S1,Each state's seats up 50%; cap 850
+mplads_per_mp,5.0,Rs crore/year,S3,Unchanged since 2011-12; continued to 2030-31
+mplads_release_rate,0.87,share,S13,Average release 2014-15 to 2024-25
+lok_sabha_budget,1009.0,Rs crore,S2,"Demand No. 81, BE 2026-27"
+lok_sabha_members_line,416.45,Rs crore,S2,"Salaries, allowances, travel of members"
+lok_sabha_secretariat,586.03,Rs crore,S2,Secretariat incl. Sansad TV
+cost_per_mp_members_line,0.7669,Rs crore/year,S2,Lower-bound cost basis
+cost_per_seat_whole_ls,1.8582,Rs crore/year,S2,Upper-bound cost basis
+pension_base,31000,Rs/month,S11;S12,s.8A minimum pension
+pension_increment,2500,Rs/month per year beyond 5,S11;S12,s.8A
+cii_step_default,0.2429,share per 5 years,S4;S11,"348/280, last statutory revision"
+first_revision,2028-04-01,date,S11,Next five-yearly revision under s.3(2)/8A(1A)
+discount_rate,0.07,share per year,assumption,Present-value option only
+local_body_grants_2026_31,791493,Rs crore,S6,16th Finance Commission
+union_expenditure_2026_27,5347315,Rs crore,S5,PRS budget analysis
+population_census_2011,1210900000,persons,S8,

@@ -1,24 +1,57 @@
-# Lok Sabha expansion and the development funds of MPs
+# The cost of an MP and the MP's development fund
 
-A research brief with an interactive dashboard, December 2026.
+Policy analysis, December 2026. Author: [Name]
 
-The brief examines what an Indian MP costs the public over a career and compares it with the development money the MP controls through the MP Local Area Development Scheme (MPLADS). The Constitution (132nd Amendment) Bill, 2026 raises the cap on Lok Sabha seats to 850, which would take the House to about 824 members. MPLADS stays at ₹5 crore a year per MP, the level set in 2011-12, while MP pay and pensions are revised every five years in line with the Cost Inflation Index.
+This project compares the public cost of a Lok Sabha seat with the Member of Parliament Local Area Development Scheme (MPLADS), the ₹5 crore a year each MP can direct to development works, over a full parliamentary career. It also estimates the annual cost of the proposed expansion of the Lok Sabha to about 824 seats under the Constitution (132nd Amendment) Bill, 2026.
 
-## Contents
+`index.html` is the analysis with an interactive dashboard. The data and the script that produce every figure are in `data/` and `model/`.
 
-1. The question
-2. Data and method
-3. Findings: lifetime cost of an MP against MPLADS (interactive), erosion of MPLADS relative to indexed pay, MPLADS within total constituency spending, the annual cost of expansion, and the opportunity cost of the same funds
-4. Counterarguments
-5. Recommendations
-6. Limitations
+## Key result
+
+Over a six-term career with 20 years of pension, the public cost of a seat equals 71 to 88 paise for every rupee of MPLADS the member is entitled to direct (whole Lok Sabha budget per seat, constant and nominal 2026-27 rupees). In 2026-27 alone the ratio is 37 paise. It rises over a career because MP pay and pension are revised every five years in line with the Cost Inflation Index by statute, while MPLADS has been fixed at ₹5 crore since 2011-12. On the narrower Members line the six-term ratio is 31 to 41 paise. If MPLADS were indexed like pay, the base-case ratio would be 41 paise rather than 88.
+
+## Methodology in brief
+
+The analysis compares two official figures over an MP's career: what the Lok Sabha spends per seat, from the 2026-27 Union Budget, and the ₹5 crore a year each MP can allocate under MPLADS. Pay and pension are projected using the rule in the MPs' Salary Act, which revises them every five years in line with the Cost Inflation Index, while MPLADS is held at ₹5 crore as current policy provides. Pension is calculated under Section 8A for 20 years after the member leaves office. Results are reported in nominal, constant and present-value terms, and for a narrow and a broad definition of cost. All inputs come from Union Budget documents, Lok Sabha answers, the CBDT and PRS Legislative Research.
+
+## Method
+
+Year t = 0 is 2026-27. Amounts are in ₹ crore.
+
+1. Cost per seat, c: Members line 416.45 / 543 = 0.767 (narrow), or whole Lok Sabha budget 1,009 / 543 = 1.858 (broad). Source S2.
+2. Indexation: C(t) = c × (1 + g)^floor((t + 3) / 5), with g = 348 / 280 − 1 = 24.3%, the last statutory revision. The first revision falls on 1 April 2028 (t = 2). Sources S4, S11.
+3. Pension after T terms: 31,000 + 2,500 × (5T − 5) rupees a month (Section 8A), paid for N years (default 20) and revised with the same step. Sources S11, S12.
+4. MPLADS: 5 in each year in office, not indexed (S3). Comparators: released at 87% (S13), and a counterfactual indexed like pay.
+5. Valuation: nominal; constant 2026-27 rupees, deflating by (1 + g)^(t / 5); present value at 7% a year.
+6. Ratio: R = (cost in office + pension) / MPLADS, read as paise per rupee.
+7. Historical series: deflated by the CBDT Cost Inflation Index (2001-02 = 100). Years before 2001-02 chain the old series at 2001-02 (426 = 100); 1998-99 and 1999-00 are interpolated and flagged.
+8. Expansion to S seats: running cost (S − 543) × c, added MPLADS (S − 543) × 5.
+
+Housing, security and Secretariat growth beyond the per-seat average are excluded because no official estimates exist. The dashboard offers housing as a labelled estimate, off by default.
+
+## Data files
+
+| File | Contents |
+|---|---|
+| `data/inputs.csv` | Every model input with unit and source ID |
+| `data/sources.csv` | Source register: dataset, issuing body, period, URL |
+| `data/annual_series.csv` | 1993-94 to 2026-27: CII, MPLADS entitlement and releases (nominal and real), MP salary and pension, real indices |
+| `data/lifetime_model.csv` | Lifetime cost and ratios for 1 to 6 terms, both cost bases, three valuations and 10, 20 or 30 pension years |
+| `data/sensitivity.csv` | Six-term ratio with one assumption changed at a time |
+| `data/expansion.csv` | Annual cost of expansion at selected seat numbers |
+
+## Reproduce
+
+```
+python3 model/build.py
+```
+
+No third-party packages are needed. The script rewrites every file in `data/` and prints the headline ratios.
 
 ## Sources
 
-Government of India data and PRS Legislative Research only. The full numbered reference list is at the end of the brief.
+Official government data and PRS Legislative Research only. See `data/sources.csv` or section 3 of the analysis.
 
 ## Viewing
 
-Open `index.html` in a browser. The page loads Chart.js 4.4.1 from cdnjs and nothing else.
-
-To publish with GitHub Pages: Settings, then Pages, then Deploy from a branch, with `main` and `/ (root)`.
+Open `index.html` in a browser; it loads Chart.js 4.4.1 from cdnjs. To publish with GitHub Pages, go to Settings, then Pages, and deploy from the `main` branch, root folder.

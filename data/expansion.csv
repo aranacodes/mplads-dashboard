@@ -1,0 +1,15 @@
+seats,added_seats,cost_basis,running_cost_cr_yr,added_mplads_cr_yr,running_cost_per_rupee_mplads,min_pension_cohort_cr_yr,alt_mplads_per_existing_mp_cr,population_per_mp_lakh
+600,57,members_line,43.7,285.0,0.153,2.12,5.61,20.2
+600,57,whole_lok_sabha,105.9,285.0,0.372,2.12,5.72,20.2
+650,107,members_line,82.1,535.0,0.153,3.98,6.14,18.6
+650,107,whole_lok_sabha,198.8,535.0,0.372,3.98,6.35,18.6
+700,157,members_line,120.4,785.0,0.153,5.84,6.67,17.3
+700,157,whole_lok_sabha,291.7,785.0,0.372,5.84,6.98,17.3
+750,207,members_line,158.8,1035.0,0.153,7.7,7.2,16.1
+750,207,whole_lok_sabha,384.6,1035.0,0.372,7.7,7.61,16.1
+800,257,members_line,197.1,1285.0,0.153,9.56,7.73,15.1
+800,257,whole_lok_sabha,477.6,1285.0,0.372,9.56,8.25,15.1
+824,281,members_line,215.5,1405.0,0.153,10.45,7.98,14.7
+824,281,whole_lok_sabha,522.2,1405.0,0.372,10.45,8.55,14.7
+850,307,members_line,235.5,1535.0,0.153,11.42,8.26,14.2
+850,307,whole_lok_sabha,570.5,1535.0,0.372,11.42,8.88,14.2

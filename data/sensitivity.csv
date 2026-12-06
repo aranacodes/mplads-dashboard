@@ -1,0 +1,14 @@
+case,cost_per_rupee_entitled,cost_per_rupee_released,cost_per_rupee_if_indexed
+Base case,0.875,1.006,0.414
+Valuation: constant_2026_27,0.709,0.815,0.387
+Valuation: present_value_7pct,0.646,0.742,0.38
+Cost basis: Members line only,0.414,0.476,0.196
+"Members line, constant_2026_27",0.309,0.355,0.168
+"Members line, present_value_7pct",0.275,0.316,0.161
+Pension years: 10,0.82,0.943,0.388
+Pension years: 30,0.959,1.103,0.454
+CII step: 0%,0.387,0.444,0.387
+CII step: 15%,0.638,0.733,0.401
+CII step: 30%,1.064,1.223,0.424
+Terms: 1,0.486,0.559,0.424
+Terms: 3,0.594,0.683,0.411

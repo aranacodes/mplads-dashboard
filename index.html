@@ -87,6 +87,21 @@ ol.find{padding-left:1.4em;margin:8px 0 0}ol.find li{margin-bottom:10px}
 .cap{font-size:13.5px;color:var(--mute);margin:8px 0 0}
 .rb summary::before{content:""}.rb details[open] summary::before{content:""}
 .rb summary::after{content:" +";color:var(--mpl)}.rb details[open] summary::after{content:" −"}
+.byline{font-size:14px;opacity:.9;margin:12px 0 0}.byline a{color:#ffd2bd}
+.keyfig{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:14px;margin-top:26px;align-items:stretch}
+@media(max-width:900px){.keyfig{grid-template-columns:minmax(0,1fr)}}
+.kf-main{background:rgba(255,255,255,.14);border-radius:10px;padding:18px 20px}
+.kf-main b{display:block;font-size:clamp(34px,4.4vw,50px);line-height:1.05;font-weight:800;color:#ffb38a}
+.kf-main span{font-size:14.5px;opacity:.95}
+.keyfig .stats{margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.keyfig .stats{grid-template-columns:minmax(0,1fr)}}
+.mbox{background:var(--panel);border-left:5px solid var(--green);border-radius:6px;padding:14px 20px;margin-top:22px}
+.mbox h3{margin-bottom:6px}.mbox p{margin:0}
+ol.steps{padding-left:1.4em}ol.steps li{margin-bottom:8px}
+ul.lim{padding-left:1.2em}ul.lim li{margin-bottom:8px}
+code{font-size:.92em;background:var(--panel);padding:1px 5px;border-radius:4px}
+table.ds td{white-space:normal;text-align:left;vertical-align:top}table.ds td:first-child{font-weight:700}
+#sensTbl td:not(:first-child),#sensTbl th:not(:first-child){text-align:right}
 .verdict{margin:16px 0 0;font-size:17px}
 .args{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
 @media(max-width:760px){.args{grid-template-columns:minmax(0,1fr)}}
@@ -109,183 +124,156 @@ footer{font-size:14px;color:var(--mute)}
 </head>
 <body>
 <header class="band"><div class="wrap">
-<div class="hero">
-<div>
-<p class="kick">Research brief · December 2026</p>
-<h1>Lok Sabha expansion and the development funds of MPs</h1>
-<p class="lede">In this brief I examine what an Indian MP costs the public over a career and compare it with the development money the MP actually controls. My concern is that MPs hardly get funds to do development work and affect change in their constituency, and that Parliament has now voted to add about 281 more of them without addressing this. I use only government data and analysis by PRS Legislative Research.</p>
-</div>
-<figure style="margin:0">
-<div class="seats" id="seats" role="img" aria-label="824 seats in a hemicycle: 543 existing in white, 281 new in saffron"></div>
-<div class="legend"><span><i style="background:#fff"></i>543 existing seats</span><span><i style="background:#ffb38a"></i>281 additional seats (about 824 in total)</span></div>
-<figcaption class="hcap">Figure 1. Lok Sabha composition after the next delimitation. Every member would direct ₹5 crore a year under MPLADS. Sources: [1], [3].</figcaption>
-</figure>
-</div>
+<p class="kick">Policy analysis · December 2026</p>
+<h1>The cost of an MP and the MP's development fund</h1>
+<p class="lede">A lifetime comparison of the public cost of a Lok Sabha seat with the Member of Parliament Local Area Development Scheme (MPLADS), and what the proposed expansion to about 824 seats adds.</p>
+<p class="byline">Author: [Name] · Data and code: <a href="https://github.com/aranacodes/mplads-dashboard">github.com/aranacodes/mplads-dashboard</a></p>
+<div class="keyfig">
+<div class="kf-main"><b>71 to 88 paise</b><span>Lifetime public cost of a Lok Sabha seat for every rupee of MPLADS its member can direct. Six terms plus 20 years of pension, whole Lok Sabha budget per seat, in constant and nominal 2026-27 rupees<sup><a href="#p2">S2</a>,<a href="#p3">S3</a>,<a href="#p11">S11</a></sup>.</span></div>
 <div class="stats">
-<div class="stat hot"><b>+281</b><span>Additional Lok Sabha seats once each state's share rises by 50% (cap of 850)<sup><a href="#p1">1</a></sup></span></div>
-<div class="stat"><b>₹5 cr</b><span>MPLADS per MP per year, unchanged since 2011-12 and fixed until 2030-31<sup><a href="#p3">3</a></sup></span></div>
-<div class="stat hot"><b>−52%</b><span>Fall in the real value of MPLADS since 2011-12, on the Cost Inflation Index<sup><a href="#p4">4</a></sup></span></div>
-<div class="stat"><b>0.05%</b><span>MPLADS as a share of Union expenditure per constituency<sup><a href="#p5">5</a></sup></span></div>
+<div class="stat"><b>37 paise</b><span>Same ratio in a single year, 2026-27. It rises over a career because pay and pension are indexed by statute and MPLADS is not.</span></div>
+<div class="stat hot"><b>−52%</b><span>Change in the real value of MPLADS since 2011-12, on the Cost Inflation Index<sup><a href="#p4">S4</a></sup>.</span></div>
+<div class="stat"><b>+281</b><span>Additional seats under the 132nd Amendment, each on the same ₹5 crore MPLADS terms<sup><a href="#p1">S1</a></sup>.</span></div>
+</div>
 </div>
 </div></header>
 
 <section class="band"><div class="wrap brief">
-<h2>Summary of findings</h2>
+<h2>1. Key findings</h2>
 <ol class="find">
-<li>MPLADS gives each MP ₹5 crore a year. The amount has not changed since 2011-12, the scheme has been extended at that level to 2030-31, and the government told the Lok Sabha in July 2026 that no proposal to raise it is under consideration<sup><a href="#p3">3</a></sup>. Measured on the Cost Inflation Index, the fund has lost 52% of its real value<sup><a href="#p4">4</a></sup>.</li>
-<li>MP salaries and pensions are revised every five years in line with the same index under Sections 3(2) and 8A(1A) of the Salary, Allowances and Pension of Members of Parliament Act, 1954<sup><a href="#p11">11</a></sup>. Real salary is now 19% above its 2011-12 level.</li>
-<li>On official budget figures an MP costs between ₹0.77 crore and ₹1.86 crore a year, which is less than the fund<sup><a href="#p2">2</a></sup>. Over a six-term career with pension, however, the cost reaches 88% of cumulative MPLADS in nominal terms and 71% in constant rupees. The gap narrows with each term because pay is indexed and the fund is not.</li>
-<li>Expansion to about 824 seats adds ₹1,405 crore a year in MPLADS and between ₹216 crore and ₹522 crore a year in running costs. Each rupee of new development money therefore carries 15 to 37 paise of overhead, along with a lifelong pension liability.</li>
-<li>If the same money were given to the existing 543 MPs, each fund would rise to about ₹8 crore with no new overhead. I consider this, or a transfer to local bodies, a better use of public funds than expansion as currently designed.</li>
+<li><b>Cost per rupee of discretion.</b> Over a six-term career with pension, the public cost of a Lok Sabha seat equals 71 to 88 paise for every rupee of MPLADS the member is entitled to direct, using the whole Lok Sabha budget per seat. Against MPLADS actually released (87% on average), the ratio is 82 paise to ₹1.01. On the narrower Members line, which covers only members' own salaries, allowances and travel, the ratio is 31 to 41 paise.</li>
+<li><b>A design contradiction.</b> MPLADS exists to give MPs a direct role in local development. Its value has been fixed at ₹5 crore since 2011-12 and has lost 52% of its real value, while MP salary and pension have been revised in line with the Cost Inflation Index under statute since 2018; real salary is 19% above its 2011-12 level<sup><a href="#p4">S4</a>,<a href="#p11">S11</a></sup>. If MPLADS were indexed on the same basis as pay, the six-term ratio would be 41 paise rather than 88.</li>
+<li><b>Scale.</b> At ₹5 crore, MPLADS is about 1.7% of the grants local bodies receive per constituency each year under the 16th Finance Commission, and 0.05% of Union expenditure per constituency<sup><a href="#p5">S5</a>,<a href="#p6">S6</a></sup>.</li>
+<li><b>Expansion.</b> Moving to about 824 seats adds ₹1,405 crore a year of MPLADS and ₹216 crore to ₹522 crore a year of running costs, or 15 to 37 paise of overhead per rupee of new MPLADS, plus a lifelong pension liability. The same annual amount allocated to the existing 543 MPs would raise each fund to ₹7.98 crore to ₹8.55 crore.</li>
 </ol>
 
-<h2>1. The question</h2>
-<p>My starting point is a test of priorities. If an MP costs the public about as much as the MP is allowed to invest in development, then we are prioritising the wrong thing, because we are paying for representation while limiting the means to act on it.</p>
-<p>The Constitution (132nd Amendment) Bill, 2026 was passed by the Lok Sabha on 1 December and by the Rajya Sabha on 3 December 2026. It raises the cap on Lok Sabha seats from 550 to 850 and increases each state's seats by 50% at the next delimitation, subject to ratification by the states<sup><a href="#p1">1</a></sup>. It makes no change to MPLADS. I find it bizarre that we are adding so many MPs when they hardly have any discretionary spending. The rest of this brief tests whether that view holds up against the official numbers.</p>
+<h2>2. Research question</h2>
+<p>How does the public cost of a Lok Sabha seat compare with the development funds its member can direct under MPLADS, over a full parliamentary career and at the margin of the proposed expansion?</p>
+<p>MPLADS was introduced in 1993-94 to allow MPs to recommend developmental works in their constituencies<sup><a href="#p14">S14</a></sup>. The Constitution (132nd Amendment) Bill, 2026, passed by the Lok Sabha on 1 December and the Rajya Sabha on 3 December 2026, raises the cap on Lok Sabha seats from 550 to 850 and increases each state's seats by 50% at the next delimitation, subject to ratification<sup><a href="#p1">S1</a></sup>. It does not change MPLADS, which the government has continued at ₹5 crore a year to 2030-31 with no proposal to revise it<sup><a href="#p3">S3</a></sup>.</p>
 
-<h2>2. Data and method</h2>
-<p>I rely only on official sources: Union Budget documents, answers given in the Lok Sabha, the CBDT Cost Inflation Index, the MPs' salary legislation, the Census, and analysis published by PRS Legislative Research. I have not used media reports, including where they would fill a gap.</p>
-<p><b>Cost of an MP.</b> I take the Members line of the Lok Sabha budget for 2026-27 (₹416.45 crore, or ₹0.77 crore per MP) as the direct cost of an MP in office. It covers salaries, allowances and travel. For a wider measure I add each seat's share of the remainder of the Lok Sabha budget, mainly the Secretariat, which comes to ₹1.09 crore per seat and gives ₹1.86 crore per seat in total<sup><a href="#p2">2</a></sup>. Pension follows Section 8A: ₹31,000 a month, plus ₹2,500 a month for each year of service beyond five<sup><a href="#p11">11</a>,<a href="#p12">12</a></sup>.</p>
-<p><b>Indexation.</b> The Act revises pay and pension every five years on the Cost Inflation Index, and the next revision falls on 1 April 2028<sup><a href="#p11">11</a></sup>. My default step is the last statutory one, 348/280 or 24.3%. Real values use the CBDT index, which was 184 in 2011-12 and is 384 in 2026-27<sup><a href="#p4">4</a></sup>. The present-value option discounts at 7% a year.</p>
-<p><b>MPLADS.</b> I hold the fund at ₹5 crore a year, as current policy provides<sup><a href="#p3">3</a></sup>. Releases averaged 87% of the allocation between 2014-15 and 2024-25<sup><a href="#p13">13</a></sup>, and I report results against both the entitlement and the amount released.</p>
-<p><b>Exclusions.</b> There is no official estimate of the imputed rent on MPs' housing in Delhi or of security costs, so neither is in my defaults. Housing can be added in the lifetime model as a clearly labelled estimate. The period for which a pension is drawn is my assumption (20 years by default), since the law sets the amount but not the duration.</p>
-</div></section>
+<div class="mbox">
+<h3>Methodology in brief</h3>
+<p>The analysis compares two official figures over an MP's career: what the Lok Sabha spends per seat, taken from the 2026-27 Union Budget, and the ₹5 crore a year each MP can allocate under MPLADS. Pay and pension are projected using the rule in the MPs' Salary Act, which revises them every five years in line with the Cost Inflation Index, while MPLADS is held at ₹5 crore as current policy provides. Pension is calculated under Section 8A for 20 years after the member leaves office. Results are reported in nominal, constant and present-value terms, and for a narrow and a broad definition of cost. All inputs come from Union Budget documents, Lok Sabha answers, the CBDT and PRS Legislative Research, and the data and script that reproduce every figure are published with the analysis.</p>
+</div>
 
-<section class="band lf" id="lifetime" style="padding-top:0"><div class="wrap">
-<h2>3. Findings</h2>
-<h3 class="sub">3.1 Lifetime cost of an MP compared with MPLADS</h3>
-<p class="brief">Figure 2 follows an MP first elected in 2026-27 through one to six terms and the pension period that follows. The controls change the number of terms, the indexation step, whether Lok Sabha overhead is included, the valuation basis, the pension period and the optional housing estimate. Selecting a bar shows that tenure.</p>
+<h2>3. Data sources</h2>
+</div>
+<div class="wrap"><div class="scroll"><table class="lt ds">
+<thead><tr><th>ID</th><th>Dataset</th><th>Issuing body</th><th>Period</th><th>Used for</th></tr></thead>
+<tbody>
+<tr id="p1"><td>S1</td><td><a href="https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026">The Constitution (132nd Amendment) Bill, 2026</a></td><td>PRS Legislative Research</td><td>2026</td><td>Seat cap, 50% increase per state, passage dates</td></tr>
+<tr id="p2"><td>S2</td><td><a href="https://www.indiabudget.gov.in/doc/eb/sbe81.pdf">Expenditure Budget, Demand No. 81: Lok Sabha</a></td><td>Ministry of Finance</td><td>BE 2026-27</td><td>Cost per seat: total ₹1,009 cr, Members ₹416.45 cr, Secretariat ₹586.03 cr</td></tr>
+<tr id="p3"><td>S3</td><td><a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU484_XMOGnF.pdf">Lok Sabha Unstarred Question No. 484</a></td><td>Lok Sabha; MoSPI</td><td>22 Jul 2026</td><td>MPLADS at ₹5 cr to 2030-31; no proposal to revise</td></tr>
+<tr id="p4"><td>S4</td><td><a href="https://www.incometaxindia.gov.in/w/cost-inflation-index-3">Cost Inflation Index</a></td><td>Central Board of Direct Taxes</td><td>2001-02 to 2026-27</td><td>Deflator; statutory revision step (348/280)</td></tr>
+<tr id="p5"><td>S5</td><td><a href="https://prsindia.org/budgets/parliament/union-budget-2026-27-analysis">Union Budget 2026-27 Analysis</a></td><td>PRS Legislative Research</td><td>2026-27</td><td>Union expenditure ₹53,47,315 cr</td></tr>
+<tr id="p6"><td>S6</td><td><a href="https://prsindia.org/policy/report-summaries/report-of-the-16th-finance-commission-for-2026-31">Report Summary: 16th Finance Commission</a></td><td>PRS Legislative Research</td><td>2026-31</td><td>Local-body grants ₹7,91,493 cr</td></tr>
+<tr id="p7"><td>S7</td><td><a href="https://prsindia.org/parliamenttrack/vital-stats/functioning-of-the-17th-lok-sabha">Vital Stats: Functioning of the 17th Lok Sabha</a></td><td>PRS Legislative Research</td><td>2019-24</td><td>Sittings, committee referral, debate time</td></tr>
+<tr id="p8"><td>S8</td><td><a href="https://knowindia.india.gov.in/profile/population.php">Population, Census 2011</a></td><td>National Portal of India</td><td>2011</td><td>Population per MP</td></tr>
+<tr id="p9"><td>S9</td><td><a href="https://newindiasamachar.pib.gov.in/WriteReadData/flipbook/2023/Jun/2nd/English/files/basic-html/page20.html">New India Samachar, 16-30 June 2023, p. 20</a></td><td>Press Information Bureau</td><td>2023</td><td>Seating in the new Lok Sabha chamber (888)</td></tr>
+<tr id="p10"><td>S10</td><td><a href="https://eparlib.sansad.in/bitstream/123456789/3012340/1/AU1895_wUyqDE.pdf">Lok Sabha Unstarred Question No. 1895</a></td><td>Lok Sabha; Ministry of Rural Development</td><td>11 Mar 2025</td><td>DISHA meetings held</td></tr>
+<tr id="p11"><td>S11</td><td><a href="https://www.mpa.gov.in/sites/default/files/MSAACT_0.pdf">Salary, Allowances and Pension of Members of Parliament Act, 1954</a></td><td>Ministry of Parliamentary Affairs</td><td>As amended</td><td>Five-yearly CII revision (s.3(2), s.8A(1A)); pension (s.8A)</td></tr>
+<tr id="p12"><td>S12</td><td><a href="https://ddnews.gov.in/en/govt-increases-salaries-allowances-and-pensions-of-mps/">Govt increases salaries, allowances and pensions of MPs</a></td><td>DD News, Prasar Bharati</td><td>Mar 2025</td><td>Salary ₹1,24,000 and pension ₹31,000 from 1 Apr 2023</td></tr>
+<tr id="p13"><td>S13</td><td>Lok Sabha Unstarred Questions <a href="https://eparlib.sansad.in/bitstream/123456789/2996263/1/AU4517_XZoTZM.pdf">No. 4517</a>, <a href="https://eparlib.nic.in/bitstream/123456789/2974672/1/AU730.pdf">No. 730</a>, <a href="https://eparlib.nic.in/bitstream/123456789/802929/1/AU2377.pdf">No. 2377</a></td><td>Lok Sabha; MoSPI</td><td>2018 to 2025</td><td>MPLADS releases by year; 87% average release</td></tr>
+<tr id="p14"><td>S14</td><td><a href="https://mplads.gov.in/mplads/uploadedfiles/MPLADSAnnualReport2016-2017_284.pdf">MPLADS Annual Report 2016-17</a></td><td>MoSPI</td><td>1993-94 to 2016-17</td><td>Scheme objective; entitlement and release history</td></tr>
+</tbody></table></div></div>
+
+<div class="wrap brief" style="margin-top:34px">
+<h2>4. Method</h2>
+<p>The model follows one Lok Sabha seat from 2026-27 (year <i>t</i> = 0) through <i>T</i> five-year terms and <i>N</i> years of pension. All amounts are in ₹ crore.</p>
+<ol class="steps">
+<li><b>Cost per seat.</b> Narrow basis, the Members line: <code>c = 416.45 / 543 = 0.767</code>. Broad basis, the whole Lok Sabha budget: <code>c = 1,009 / 543 = 1.858</code>, of which 1.091 is the Secretariat and other heads<sup><a href="#p2">S2</a></sup>.</li>
+<li><b>Statutory indexation.</b> Pay and pension are revised every five years on the Cost Inflation Index, next on 1 April 2028 (<i>t</i> = 2)<sup><a href="#p11">S11</a></sup>. Cost in year <i>t</i> is <code>C(t) = c × (1 + g)^floor((t + 3) / 5)</code>, with <code>g = 348 / 280 − 1 = 24.3%</code>, the last statutory step<sup><a href="#p4">S4</a></sup>.</li>
+<li><b>Pension.</b> Under Section 8A the monthly pension after <i>T</i> terms is <code>31,000 + 2,500 × (5T − 5)</code> rupees<sup><a href="#p11">S11</a>,<a href="#p12">S12</a></sup>. It is paid for <i>N</i> years (default 20) and revised with the same step.</li>
+<li><b>MPLADS.</b> ₹5 crore in each year in office, not indexed<sup><a href="#p3">S3</a></sup>. Two comparators are also reported: the amount released at the 2014-15 to 2024-25 average of 87%<sup><a href="#p13">S13</a></sup>, and a counterfactual fund indexed on the same rule as pay.</li>
+<li><b>Valuation.</b> Nominal rupees; constant 2026-27 rupees, deflating year <i>t</i> by <code>(1 + g)^(t / 5)</code>; and present value at 7% a year.</li>
+<li><b>Ratio.</b> <code>R = (Σ cost in office + Σ pension) / Σ MPLADS</code>, read as paise of cost per rupee of MPLADS.</li>
+<li><b>Historical series.</b> Real values for 2011-12 to 2026-27 use the CBDT index (2001-02 = 100). Earlier years in the data files chain the old index at 2001-02, and 1998-99 and 1999-00 are interpolated and flagged.</li>
+<li><b>Expansion.</b> For <i>S</i> seats, added running cost is <code>(S − 543) × c</code> and added MPLADS is <code>(S − 543) × 5</code>.</li>
+</ol>
+<p><b>Sensitivity.</b> Table 1 varies one assumption at a time from the base case (six terms, whole Lok Sabha basis, nominal rupees, 20 years of pension, 24.3% step).</p>
+</div>
+<div class="wrap"><p class="cap">Table 1. Six-term cost per rupee of MPLADS under alternative assumptions. Source: <code>data/sensitivity.csv</code>.</p>
+<div class="scroll"><table class="lt" id="sensTbl"><thead><tr><th>Case</th><th>Per rupee entitled</th><th>Per rupee released</th><th>Per rupee if MPLADS indexed</th></tr></thead><tbody><tr class="sel"><td>Base case</td><td>88 paise</td><td>₹1.01</td><td>41 paise</td></tr><tr class=""><td>Constant 2026-27 rupees</td><td>71 paise</td><td>82 paise</td><td>39 paise</td></tr><tr class=""><td>Present value at 7%</td><td>65 paise</td><td>74 paise</td><td>38 paise</td></tr><tr class=""><td>Members line only (nominal)</td><td>41 paise</td><td>48 paise</td><td>20 paise</td></tr><tr class=""><td>Members line only, constant rupees</td><td>31 paise</td><td>36 paise</td><td>17 paise</td></tr><tr class=""><td>Members line only, present value</td><td>28 paise</td><td>32 paise</td><td>16 paise</td></tr><tr class=""><td>Pension for 10 years</td><td>82 paise</td><td>94 paise</td><td>39 paise</td></tr><tr class=""><td>Pension for 30 years</td><td>96 paise</td><td>₹1.10</td><td>45 paise</td></tr><tr class=""><td>No indexation (0% step)</td><td>39 paise</td><td>44 paise</td><td>39 paise</td></tr><tr class=""><td>CII step of 15%</td><td>64 paise</td><td>73 paise</td><td>40 paise</td></tr><tr class=""><td>CII step of 30%</td><td>₹1.06</td><td>₹1.22</td><td>42 paise</td></tr><tr class=""><td>One term</td><td>49 paise</td><td>56 paise</td><td>42 paise</td></tr><tr class=""><td>Three terms</td><td>59 paise</td><td>68 paise</td><td>41 paise</td></tr></tbody></table></div></div>
+
+<section class="band lf" id="lifetime"><div class="wrap">
+<h2>5. Results</h2>
+<h3 class="sub">5.1 Lifetime cost of a seat compared with MPLADS</h3>
+<p class="brief">Figure 1 applies the method above. The controls change the number of terms, the indexation step, the cost basis, the valuation, the pension period and an optional housing estimate, which is not from an official source and is off by default. Selecting a bar shows that tenure.</p>
 <div class="calc">
 <div class="ctrl">
  <div><span class="lb" id="lfT">Terms served</span><div class="seg" id="lfTerms" role="group" aria-labelledby="lfT"></div></div>
  <div><label class="lb" for="lfG">CII step every 5 years: <b id="lfGv"></b></label><input id="lfG" type="range" min="0" max="30" step="0.1" value="24.3"></div>
- <div><span class="lb" id="lfO">Lok Sabha overhead (₹1.09 cr a seat)</span><div class="seg" id="lfOvh" role="group" aria-labelledby="lfO"></div></div>
+ <div><span class="lb" id="lfO">Secretariat and other heads (₹1.09 cr a seat)</span><div class="seg" id="lfOvh" role="group" aria-labelledby="lfO"></div></div>
  <div><span class="lb" id="lfV">Valuation</span><div class="seg" id="lfView" role="group" aria-labelledby="lfV"></div></div>
- <div><span class="lb" id="lfP">Years on pension (assumption)</span><div class="seg" id="lfPen" role="group" aria-labelledby="lfP"></div></div>
+ <div><span class="lb" id="lfP">Years on pension</span><div class="seg" id="lfPen" role="group" aria-labelledby="lfP"></div></div>
  <div><span class="lb" id="lfH">Delhi housing <span class="est">estimate, not official</span></span><div class="seg" id="lfHouse" role="group" aria-labelledby="lfH"></div></div>
 </div>
 <div class="out k4" id="lfKpis"></div>
-<div class="fig" style="margin-top:20px"><canvas id="lfMain" role="img" aria-label="Lifetime cost of an MP for 1 to 6 terms, stacked by component, against cumulative MPLADS"></canvas></div>
-<p class="cap">Figure 2. Lifetime cost of an MP by tenure against cumulative MPLADS, ₹ crore. Sources: [2], [3], [4], [11].</p>
+<div class="fig" style="margin-top:20px"><canvas id="lfMain" role="img" aria-label="Lifetime cost of a seat for 1 to 6 terms, stacked by component, against cumulative MPLADS"></canvas></div>
+<p class="cap">Figure 1. Lifetime cost of a seat by tenure against cumulative MPLADS, ₹ crore. Sources: S2, S3, S4, S11.</p>
 <p class="verdict" id="lfVerdict"></p>
 </div>
-<p class="brief">On official figures the fund remains larger than the cost at every tenure, but the margin narrows with each term. A one-term MP costs about half of the MPLADS they direct, while a six-term MP costs 88% of it in nominal rupees. If MPLADS were indexed in the same way as MP pay, the six-term ratio would be 41%. The convergence follows from policy: Parliament legislated inflation protection for its own pay in 2018 and has not extended it to the fund.</p>
 <div class="lgrid">
 <div><div class="fig sm"><canvas id="lfBlocks" role="img" aria-label="Stacked bars of cost per five-year block for the selected tenure, with MPLADS per term"></canvas></div>
-<p class="cap"><span id="lfBlkT">Figure 3.</span> The line shows the MPLADS available in each term.</p></div>
-<div><p class="cap" style="margin-top:0">Table 1. All six tenures at the current settings. <span id="lfTnote"></span></p>
+<p class="cap"><span id="lfBlkT">Figure 2.</span> The line shows MPLADS available in each term.</p></div>
+<div><p class="cap" style="margin-top:0">Table 2. All six tenures at the current settings. <span id="lfTnote"></span></p>
 <div class="scroll"><table class="lt" id="lfTbl"></table></div></div>
 </div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-<h3 class="sub">3.2 Erosion of MPLADS relative to indexed pay</h3>
+<h3 class="sub">5.2 Real value of MPLADS and MP pay, and the scale of MPLADS</h3>
 <div class="two">
 <div>
 <div class="fig"><canvas id="erosion" role="img" aria-label="Line chart: MP salary real index vs MPLADS real index, 2011-12 to 2026-27"></canvas></div>
-<p class="cap">Figure 4. Real value of MP salary and of MPLADS, 2011-12 = 100. Sources: [4], [11], [12], [13].</p>
-</div>
-<div class="brief">
-<p>MPLADS has stood at ₹5 crore since 2011-12. Deflated by the Cost Inflation Index, it is now worth ₹2.40 crore in 2011-12 rupees, a fall of 52%<sup><a href="#p4">4</a></sup>.</p>
-<p>Real MP salary fell at the same rate until 2018, when the salary was doubled and future revisions were tied to the index. It now stands 19% above its 2011-12 level<sup><a href="#p11">11</a>,<a href="#p12">12</a></sup>. The two series coincide until 2018 because both were fixed in cash. The fall in 2020-21 reflects the suspension of MPLADS during Covid-19<sup><a href="#p13">13</a></sup>.</p>
-</div>
-</div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-<h3 class="sub">3.3 MPLADS within total spending in a constituency</h3>
-<div class="two">
-<div class="brief">
-<p>To judge whether ₹5 crore is enough to affect change in a constituency, I compare it with the other public money spent there. The 16th Finance Commission recommends ₹7.91 lakh crore in grants to local bodies for 2026-31<sup><a href="#p6">6</a></sup>, which is about ₹292 crore per constituency a year, or 58 times MPLADS.</p>
-<p>Union expenditure in 2026-27 is ₹53.47 lakh crore<sup><a href="#p5">5</a></sup>, or about ₹9,848 crore per constituency, of which MPLADS is 0.05%. On any of these measures the MP's own discretionary fund is small.</p>
+<p class="cap">Figure 3. Real value of MP salary and MPLADS entitlement, 2011-12 = 100, deflated by the CII. Both were fixed in cash until 2018, so the series coincide until then; 2020-21 reflects the suspension of MPLADS. Sources: S4, S11, S12, S13. Data: <code>data/annual_series.csv</code>.</p>
 </div>
 <div>
 <div class="bars" id="bars"></div>
-<p class="cap" style="margin-top:12px">Figure 5. Public money per Lok Sabha constituency per year, ₹ crore. Union expenditure (₹9,848 crore) is omitted because it does not fit the scale. Sources: [2], [5], [6].</p>
+<p class="cap" style="margin-top:12px">Figure 4. Public money per Lok Sabha constituency per year, ₹ crore. Local-body grants are the 16th Finance Commission total for 2026-31 divided by five years and 543 constituencies. Union expenditure (₹9,848 crore per constituency) is omitted for scale. Sources: S2, S5, S6.</p>
 </div>
 </div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-<h3 class="sub">3.4 Annual cost of expansion</h3>
-<p class="brief">The calculator estimates the annual cost of moving from 543 seats to the number selected. Running cost per new seat is either the Members line alone (₹0.77 crore) or the full Lok Sabha budget per seat (₹1.86 crore), depending on whether the Secretariat grows with the House<sup><a href="#p2">2</a></sup>. At 824 seats, expansion adds ₹1,405 crore of MPLADS and between ₹216 crore and ₹522 crore of running costs a year. Pensions for the new members begin when they leave office.</p>
+<h3 class="sub">5.3 Cost of expansion</h3>
+<p class="brief">Annual cost of moving from 543 seats to the number selected. Running cost per added seat uses either the Members line (₹0.77 crore) or the whole Lok Sabha budget per seat (₹1.86 crore)<sup><a href="#p2">S2</a></sup>. Pensions for the added members begin when they leave office.</p>
 <div class="calc">
 <div class="ctrl">
 <div><label class="lb" for="seatsIn">Lok Sabha seats: <b id="seatsV"></b></label><input id="seatsIn" type="range" min="543" max="850" step="1" value="824"></div>
-<div><span class="lb" id="lbB">Running cost per new seat</span><div class="seg" id="basis" role="group" aria-labelledby="lbB"></div></div>
+<div><span class="lb" id="lbB">Running cost per added seat</span><div class="seg" id="basis" role="group" aria-labelledby="lbB"></div></div>
 </div>
 <div class="out" id="out"></div>
 <p class="verdict" id="verdict"></p>
 </div>
-</div></section>
-
-<section class="band" style="padding-top:0" id="bestuse"><div class="wrap">
-<h3 class="sub">3.5 Opportunity cost: other uses of the same funds</h3>
-<p class="brief" id="buIntro"></p>
-<p class="cap">Table 2. Expansion compared with three alternative uses of the same annual amount. Development share is before release rates; MPLADS releases have averaged 87%<sup><a href="#p13">13</a></sup>. The table follows the seat number and cost basis selected in 3.4.</p>
+<p class="brief" id="buIntro" style="margin-top:22px"></p>
+<p class="cap">Table 3. Expansion compared with alternative uses of the same annual amount. Development share is before release rates (MPLADS average 87%, S13). Data: <code>data/expansion.csv</code>.</p>
 <div class="scroll"><table class="lt bu" id="buTbl"></table></div>
-<div class="brief" style="margin-top:18px">
-<p>Expansion is the only one of these options that creates a permanent liability. A constitutional amendment is difficult to reverse, and each member elected to a new seat earns a pension for life, at least <span id="buPen"></span> crore a year for a retired cohort of 281, revised with the index<sup><a href="#p11">11</a></sup>. The alternatives are annual budget decisions.</p>
-<p>Expansion also adds the one input that the record does not show to be scarce. The 17th Lok Sabha sat for 274 days in five years, the fewest of any full-term House. It referred 16% of bills to committees, passed 35% after less than an hour of debate and voted about 80% of the budget without discussion<sup><a href="#p7">7</a></sup>. With 824 members sharing the same calendar, each would have about a third less time on the floor. The exception is the number of people each MP represents, which I address in Section 4.</p>
-<p>Which alternative is preferable depends on the role one assigns to MPs. If MPs are expected to solve local problems, raising MPLADS for the existing 543 gives each about ₹8 crore with no new overhead. If delivery is better left to elected local governments, a top-up to local-body grants reaches institutions that already handle 58 times MPLADS per constituency<sup><a href="#p6">6</a></sup>. If the priority is legislative scrutiny, the running cost of expansion would fund an increase of 37% to 89% in the Secretariat budget<sup><a href="#p2">2</a></sup>. Under each alternative the whole amount goes to its purpose, and the decision can be revisited every year.</p>
-</div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap brief">
-<h2>4. Counterarguments</h2>
-<div class="rb">
-<details open><summary>4.1 Each MP represents too many people</summary>
-<p>This is the strongest argument for expansion, and I accept its premise. At the 2011 Census, 543 seats meant about 22.3 lakh people per MP, and 824 seats would reduce that to about 14.7 lakh<sup><a href="#p8">8</a></sup>. A smaller constituency does not, however, give its MP more money, more sitting days or more influence over the budget. Closer representation is worth paying for when it comes with the means to act, and the present design does not provide them.</p></details>
-<details><summary>4.2 MPs exercise influence through larger schemes</summary>
-<p>MPs chair the District Development Coordination and Monitoring Committees (DISHA), which oversee central schemes in each district. The committees are required to meet quarterly, which in Uttar Pradesh's 75 districts implies 300 meetings a year. In 2023-24, 124 were held<sup><a href="#p10">10</a></sup>. Monitoring is in any case distinct from directing expenditure, and the capacity to monitor depends on staff, data and committee time rather than on the number of seats.</p></details>
-<details><summary>4.3 Expansion increases total MPLADS</summary>
-<p>It does, by about ₹1,405 crore a year at 824 seats. That increase comes with ₹216 crore to ₹522 crore a year of running costs and new pension obligations. The same ₹1,405 crore given to the existing 543 MPs would take each fund to about ₹7.6 crore without any added overhead.</p></details>
-<details><summary>4.4 Legislators should not control spending at all</summary>
-<p>This is a serious position, and in my view it strengthens the case against expansion. If the MP's role is to legislate, more members help only if the House has time to use them, and Section 3.5 indicates that it does not. If the MP's role includes local delivery, MPs need resources to carry it out. The present design adds members without adding time or funds.</p></details>
-</div>
+<p class="brief" style="margin-top:14px">Expansion is the only option in Table 3 that creates a permanent liability: added members earn a lifelong pension, at least <span id="buPen"></span> crore a year for a retired cohort, revised with the CII<sup><a href="#p11">S11</a></sup>. It also adds members to a House whose sitting time is limited: the 17th Lok Sabha sat on 274 days in five years, referred 16% of bills to committees and passed 35% after less than an hour of debate<sup><a href="#p7">S7</a></sup>. At 824 seats, floor time per member falls by about a third at current sitting levels.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap two">
 <div class="brief">
-<h2>5. Recommendations</h2>
-<ol class="fix">
-<li><div><h3>Index MPLADS</h3><p>Apply to MPLADS the five-yearly Cost Inflation Index revision that Sections 3(2) and 8A(1A) apply to MP pay<sup><a href="#p11">11</a></sup>. Restoring the 2011 real value for 543 MPs (₹10.4 crore each) would cost about ₹2,950 crore a year.</p></div></li>
-<li><div><h3>Make expansion conditional on the House's capacity</h3><p>Tie any increase in seats to a minimum number of sitting days, mandatory committee referral of bills and dedicated research staff for each MP.</p></div></li>
-<li><div><h3>Route new development funds through local bodies</h3><p>Channel additional development money through panchayats and municipalities, with MPs exercising oversight through DISHA<sup><a href="#p6">6</a>,<a href="#p10">10</a></sup>.</p></div></li>
-<li><div><h3>Publish the cost of the amendment</h3><p>The PRS summary of the 132nd Amendment Bill shows no cost estimate<sup><a href="#p1">1</a></sup>. A 50% increase in the size of the House should be accompanied by a financial memorandum covering salaries, pensions, the Secretariat and housing.</p></div></li>
-</ol>
+<h2>6. Limitations</h2>
+<ul class="lim">
+<li>In any single year a seat costs less than MPLADS: 15 to 37 paise per rupee in 2026-27. Over a career the ratio stays below one against the entitled amount in every case in Table 1 except a 30% CII step. Against released MPLADS it reaches ₹1.01 in the base case and exceeds one with a longer pension period.</li>
+<li>The ratio depends on the cost definition. The whole Lok Sabha budget includes the Secretariat, which serves the House as a whole; the Members line alone gives 31 to 41 paise.</li>
+<li>Releases ran at 80% to 92% of the entitlement in every Lok Sabha since 2004<sup><a href="#p13">S13</a>,<a href="#p14">S14</a></sup>, so the released comparator is not a sign of collapse in the scheme.</li>
+<li>Housing, security and Secretariat growth beyond the per-seat average have no official estimate and are excluded, so expansion costs are a lower bound. The new chamber seats 888<sup><a href="#p9">S9</a></sup>, so no building cost is implied.</li>
+<li>The pension period is an assumption. The budget summary does not state whether current ex-MP pensions are paid from the Members line; if so, the broad basis slightly double-counts pension.</li>
+<li>The analysis compares inputs, not outcomes. It does not assess the quality of MPLADS works or place a value on closer representation, which falls from about 22.3 lakh to 14.7 lakh people per MP at 824 seats<sup><a href="#p8">S8</a></sup>.</li>
+</ul>
 </div>
 <div class="brief">
-<h2>6. Limitations</h2>
-<div class="honest">
-<p>My conclusion does not depend on MPs costing more than their fund, because on official figures they do not. An MP costs between ₹0.77 crore and ₹1.86 crore a year against ₹5 crore of MPLADS, of which about ₹4.35 crore is released on average<sup><a href="#p2">2</a>,<a href="#p13">13</a></sup>. Over a six-term career the cost reaches about 71% of the frozen fund in constant rupees.</p>
-<p>I do not rely on claims that MPLADS releases have collapsed. Official answers show releases of between 80% and 92% of the entitlement in every Lok Sabha since 2004<sup><a href="#p13">13</a>,<a href="#p14">14</a></sup>.</p>
-<p>The new Lok Sabha chamber has 888 seats<sup><a href="#p9">9</a></sup>, so expansion does not require a new chamber. My estimates exclude housing, security and any Secretariat growth beyond the per-seat average, for which no official figures exist, so the cost of expansion shown here is a lower bound. The pension period is an assumption, and the budget summary does not state whether current ex-MP pensions are paid from the Members line.</p>
-<p class="note" style="margin-bottom:0">A year-by-year series from 1993 is available in my <a href="https://claude.ai/artifact/KysVZgHmXP2etRzJMtyxVr">companion look-back dashboard</a>.</p>
-</div>
+<h2>7. Conclusion</h2>
+<p>MPLADS is the one instrument through which an MP directs development spending. On official figures, the cost of maintaining a seat over a career approaches the value of that instrument, reaching 71 to 88 paise per rupee on the broad basis. The convergence is a result of policy design: Parliament has indexed members' pay and pension by statute since 2018, while MPLADS has been fixed in cash since 2011-12. The 132nd Amendment applies the same arrangement to 281 additional seats.</p>
+<p>Options consistent with these findings are to index MPLADS on the rule applied to MP pay (about ₹2,950 crore a year to restore the 2011-12 real value for 543 MPs); to make expansion conditional on minimum sitting days and research support for members; to route additional development funding through local bodies, with MPs in an oversight role through DISHA<sup><a href="#p10">S10</a></sup>; and to publish a financial memorandum for the amendment, for which PRS reports no cost estimate<sup><a href="#p1">S1</a></sup>.</p>
+<h3 style="margin-top:22px">Data and code</h3>
+<p class="note">The repository holds <code>data/inputs.csv</code>, <code>data/sources.csv</code>, <code>data/annual_series.csv</code>, <code>data/lifetime_model.csv</code>, <code>data/expansion.csv</code> and <code>data/sensitivity.csv</code>, and <code>model/build.py</code>, which regenerates all of them from the inputs. A longer series from 1993-94 is in the <a href="https://claude.ai/artifact/KysVZgHmXP2etRzJMtyxVr">look-back dashboard</a>.</p>
 </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-<h2 id="sources">References</h2>
-<ol class="src">
-<li id="p1">PRS Legislative Research. <i>The Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026</i>. Bill Track. Passed by the Lok Sabha on 1 December 2026 and the Rajya Sabha on 3 December 2026. <a href="https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026">https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026</a></li>
-<li id="p2">Ministry of Finance, Government of India. <i>Expenditure Budget 2026-27, Demand No. 81: Lok Sabha</i>. February 2026. <a href="https://www.indiabudget.gov.in/doc/eb/sbe81.pdf">https://www.indiabudget.gov.in/doc/eb/sbe81.pdf</a></li>
-<li id="p3">Lok Sabha. <i>Unstarred Question No. 484: MPLADS</i>. Answered by the Ministry of Statistics and Programme Implementation, 22 July 2026. <a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU484_XMOGnF.pdf">https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU484_XMOGnF.pdf</a></li>
-<li id="p4">Central Board of Direct Taxes, Income Tax Department. <i>Cost Inflation Index</i>. Notified values 2001-02 to 2026-27. <a href="https://www.incometaxindia.gov.in/w/cost-inflation-index-3">https://www.incometaxindia.gov.in/w/cost-inflation-index-3</a></li>
-<li id="p5">PRS Legislative Research. <i>Union Budget 2026-27 Analysis</i>. February 2026. <a href="https://prsindia.org/budgets/parliament/union-budget-2026-27-analysis">https://prsindia.org/budgets/parliament/union-budget-2026-27-analysis</a></li>
-<li id="p6">PRS Legislative Research. <i>Report Summary: Report of the 16th Finance Commission for 2026-31</i>. 2026. <a href="https://prsindia.org/policy/report-summaries/report-of-the-16th-finance-commission-for-2026-31">https://prsindia.org/policy/report-summaries/report-of-the-16th-finance-commission-for-2026-31</a></li>
-<li id="p7">PRS Legislative Research. <i>Vital Stats: Functioning of the 17th Lok Sabha</i>. 2024. <a href="https://prsindia.org/parliamenttrack/vital-stats/functioning-of-the-17th-lok-sabha">https://prsindia.org/parliamenttrack/vital-stats/functioning-of-the-17th-lok-sabha</a></li>
-<li id="p8">National Portal of India. <i>Population: Census 2011</i>. Government of India. <a href="https://knowindia.india.gov.in/profile/population.php">https://knowindia.india.gov.in/profile/population.php</a></li>
-<li id="p9">Press Information Bureau. <i>New India Samachar</i>, 16-30 June 2023, p. 20. <a href="https://newindiasamachar.pib.gov.in/WriteReadData/flipbook/2023/Jun/2nd/English/files/basic-html/page20.html">https://newindiasamachar.pib.gov.in/WriteReadData/flipbook/2023/Jun/2nd/English/files/basic-html/page20.html</a></li>
-<li id="p10">Lok Sabha. <i>Unstarred Question No. 1895: DISHA meetings</i>. Answered by the Ministry of Rural Development, 11 March 2025. <a href="https://eparlib.sansad.in/bitstream/123456789/3012340/1/AU1895_wUyqDE.pdf">https://eparlib.sansad.in/bitstream/123456789/3012340/1/AU1895_wUyqDE.pdf</a></li>
-<li id="p11">Ministry of Parliamentary Affairs. <i>Salary, Allowances and Pension of Members of Parliament Act, 1954</i>, as amended, sections 3(2), 8A and 8A(1A). <a href="https://www.mpa.gov.in/sites/default/files/MSAACT_0.pdf">https://www.mpa.gov.in/sites/default/files/MSAACT_0.pdf</a></li>
-<li id="p12">DD News, Prasar Bharati. <i>Govt increases salaries, allowances and pensions of MPs</i>. March 2025. Reports the notification raising salary to ₹1,24,000 and pension to ₹31,000 a month with effect from 1 April 2023. <a href="https://ddnews.gov.in/en/govt-increases-salaries-allowances-and-pensions-of-mps/">https://ddnews.gov.in/en/govt-increases-salaries-allowances-and-pensions-of-mps/</a></li>
-<li id="p13">Lok Sabha. <i>Unstarred Questions No. 4517 (20 August 2025), No. 730 (7 February 2024) and No. 2377 (26 December 2018): MPLADS releases</i>. Ministry of Statistics and Programme Implementation. <a href="https://eparlib.sansad.in/bitstream/123456789/2996263/1/AU4517_XZoTZM.pdf">Q. 4517</a>, <a href="https://eparlib.nic.in/bitstream/123456789/2974672/1/AU730.pdf">Q. 730</a>, <a href="https://eparlib.nic.in/bitstream/123456789/802929/1/AU2377.pdf">Q. 2377</a></li>
-<li id="p14">Ministry of Statistics and Programme Implementation. <i>MPLADS Annual Report 2016-17</i>. <a href="https://mplads.gov.in/mplads/uploadedfiles/MPLADSAnnualReport2016-2017_284.pdf">https://mplads.gov.in/mplads/uploadedfiles/MPLADSAnnualReport2016-2017_284.pdf</a></li>
-</ol>
-<footer><p>Prepared December 2026. Figures are annual and at 2026-27 prices unless stated otherwise.</p></footer>
-</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><footer><p>Policy analysis, December 2026. Author: [Name]. Figures are annual and at 2026-27 prices unless stated otherwise. Official government and PRS Legislative Research sources only.</p></footer></div></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
@@ -296,7 +284,7 @@ const st={seats:824,b:0};
 const probe=document.createElement("i");probe.style.display="none";document.body.appendChild(probe);
 const css=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color;};
 const crf=x=>x>=100?Math.round(x).toLocaleString("en-IN"):x.toFixed(x<10?2:1);
-function seats(){const el=document.getElementById("seats"),N=st.seats,W=620,H=400,cx=W/2,cy=H-14;
+function seats(){const el=document.getElementById("seats");if(!el)return;const N=st.seats,W=620,H=400,cx=W/2,cy=H-14;
   const rows=12,r0=110,r1=300,circ=[];let tot=0;for(let i=0;i<rows;i++){const r=r0+(r1-r0)*i/(rows-1);circ.push(r);tot+=r;}
   const pts=[];circ.forEach(r=>{const n=Math.round(N*r/tot);for(let j=0;j<n;j++){const a=Math.PI*(j+.5)/n;pts.push([a,cx-r*Math.cos(a),cy-r*Math.sin(a)]);}});
   pts.sort((p,q)=>p[0]-q[0]);while(pts.length>N)pts.pop();
@@ -324,8 +312,8 @@ function calc(){seg();const add=st.seats-NOW,per=st.b?WHOLE:MEM,run=add*per,mp=a
   seats();}
 function bestUse(add,run,mp,pen){const T=run+mp,LBY=791493/5,SEC=586.03,REST=NOW*(MPL*384/184-MPL),pc=x=>`${Math.round(x)}%`;
   document.getElementById("buPen").textContent=`₹${crf(pen)}`;
-  if(add<=0){document.getElementById("buIntro").textContent="Select a seat number above 543 in Section 3.4 to compare the options.";document.getElementById("buTbl").innerHTML="";return;}
-  document.getElementById("buIntro").innerHTML=`At ${st.seats} seats, expansion costs ₹${crf(T)} crore a year before pensions. Table 2 compares it with three other ways of spending the same amount. I assess each option on the share of spending that reaches development and on whether the commitment can be reversed if it does not deliver.`;
+  if(add<=0){document.getElementById("buIntro").textContent="Select a seat number above 543 to compare the options.";document.getElementById("buTbl").innerHTML="";return;}
+  document.getElementById("buIntro").innerHTML=`At ${st.seats} seats, expansion costs ₹${crf(T)} crore a year before pensions. Table 3 compares this with three other uses of the same amount, on the share of spending that reaches development and on whether the commitment can be reversed.`;
   const rows=[
     ["Expansion as designed",`${add} new MPs with ₹5 crore each (₹${crf(mp)} crore of MPLADS), plus ₹${crf(run)} crore of running costs and lifelong pensions`,pc(mp/T*100),"No. Requires a constitutional amendment; pensions are lifelong.","x"],
     ["Raise MPLADS for the existing 543 MPs",`Each MP's fund rises to ₹${(MPL+T/NOW).toFixed(2)} crore, ${pc(T/REST*100)} of the way back to its 2011 real value of ₹10.4 crore`,"100%","Yes. Annual budget decision.",""],
@@ -378,7 +366,7 @@ function draw(){
   sg("lfHouse",HS.map(x=>x[0]),i=>LF.h===i,i=>LF.h=i);
   document.getElementById("lfGv").textContent=`+${LF.g.toFixed(1)}%`;
   const all=[1,2,3,4,5,6].map(T=>life(T,LF)),s=all[LF.T-1],cross=all.find(r=>r.tot>r.fz),pl=s.T>1?"s":"",vn=VW[LF.v][1];
-  const parts=[`${f1(s.mem)} Members line`,LF.ov===0?`${f1(s.ovh)} Lok Sabha overhead`:"",LF.h?`${f1(s.hse)} housing (estimate)`:"",`${f1(s.pen)} pension`].filter(Boolean).join(", ");
+  const parts=[`${f1(s.mem)} Members line`,LF.ov===0?`${f1(s.ovh)} Secretariat and other heads`:"",LF.h?`${f1(s.hse)} housing (estimate)`:"",`${f1(s.pen)} pension`].filter(Boolean).join(", ");
   document.getElementById("lfKpis").innerHTML=[
     [f1(s.tot),`Lifetime cost: ${s.T} term${pl} and ${PY[LF.n]} years of pension (${parts})`,""],
     [f1(s.fz),`Cumulative MPLADS at ₹5 crore a year; about ${f1(s.rl)} at the 2014-25 average release rate of 87%`,""],
@@ -390,14 +378,14 @@ function draw(){
     `<b>At these settings, cost exceeds cumulative MPLADS from term ${cross.T}.</b> `:
     `<b>At these settings, no tenure costs more than the MPLADS it directs.</b> `)+
     `A ${s.T}-term MP costs ${f1(s.tot)} in ${vn}, equal to ${s.pf.toFixed(0)}% of cumulative MPLADS. With MPLADS indexed on the same basis as pay, the ratio would be ${s.pi.toFixed(0)}%.${est}`;
-  document.getElementById("lfBlkT").textContent=`Figure 3. Cost per five-year block for ${s.T} term${pl} and ${PY[LF.n]} years of pension, ₹ crore.`;
+  document.getElementById("lfBlkT").textContent=`Figure 2. Cost per five-year block for ${s.T} term${pl} and ${PY[LF.n]} years of pension, ₹ crore.`;
   document.getElementById("lfTnote").textContent=`₹ crore, ${vn}.${LF.h?" Includes estimated housing.":""}`;
   document.getElementById("lfTbl").innerHTML=`<thead><tr><th>Terms</th><th>In office</th><th>Pension</th><th>Lifetime cost</th><th>MPLADS</th><th>Cost ÷ MPLADS</th><th>÷ released</th><th>÷ indexed</th></tr></thead><tbody>`+
     all.map(r=>`<tr class="${r.T===LF.T?"sel":""}"><td>${r.T}</td><td>${(r.mem+r.ovh+r.hse).toFixed(1)}</td><td>${r.pen.toFixed(1)}</td><td>${r.tot.toFixed(1)}</td><td>${r.fz.toFixed(1)}</td><td class="${r.pf>100?"hot":""}">${r.pf.toFixed(0)}%</td><td>${r.pr.toFixed(0)}%</td><td>${r.pi.toFixed(0)}%</td></tr>`).join("")+"</tbody>";
   if(!hasChart)return;
   const c={mem:css("--green"),ovh:css("--och"),hse:css("--hse"),pen:css("--pen"),mpl:css("--mpl")},small=innerWidth<520,on=i=>i===LF.T-1;
   Chart.defaults.color=css("--mute");Chart.defaults.font.family="Mukta, system-ui, sans-serif";Chart.defaults.borderColor=css("--line");
-  const L=[["Members line","mem"],["Lok Sabha overhead","ovh"],["Housing (estimate)","hse"],["Pension","pen"]].filter(([,k])=>(k!=="ovh"||LF.ov===0)&&(k!=="hse"||LF.h));
+  const L=[["Members line","mem"],["Secretariat and other heads","ovh"],["Housing (estimate)","hse"],["Pension","pen"]].filter(([,k])=>(k!=="ovh"||LF.ov===0)&&(k!=="hse"||LF.h));
   const ds=L.map(([label,k])=>({label,data:all.map(r=>r[k]),backgroundColor:all.map((r,i)=>on(i)?c[k]:fade(c[k])),stack:"cost"}));
   ds.push({label:"MPLADS (frozen ₹5 cr a year)",data:all.map(r=>r.fz),backgroundColor:all.map((r,i)=>on(i)?c.mpl:fade(c.mpl)),stack:"mpl"});
   const labels=all.map(r=>small?`${r.T}T`:`${r.T} term${r.T>1?"s":""}`),anim={duration:matchMedia("(prefers-reduced-motion: reduce)").matches?0:300};
