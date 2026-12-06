@@ -194,6 +194,7 @@ footer{font-size:14px;color:var(--mute)}
 </div>
 <div class="wrap"><p class="cap">Table 1. Six-term lifetime cost as a percentage of MPLADS under alternative assumptions. Source: <code>data/sensitivity.csv</code>.</p>
 <div class="scroll"><table class="lt" id="sensTbl"><thead><tr><th>Case</th><th>% of MPLADS entitled</th><th>% of MPLADS released</th><th>% if MPLADS indexed</th></tr></thead><tbody><tr class="sel"><td>Base case</td><td>88%</td><td>101%</td><td>41%</td></tr><tr class=""><td>Constant 2026-27 rupees</td><td>71%</td><td>82%</td><td>39%</td></tr><tr class=""><td>Present value at 7%</td><td>65%</td><td>74%</td><td>38%</td></tr><tr class=""><td>Members line only (nominal)</td><td>41%</td><td>48%</td><td>20%</td></tr><tr class=""><td>Members line only, constant rupees</td><td>31%</td><td>36%</td><td>17%</td></tr><tr class=""><td>Members line only, present value</td><td>28%</td><td>32%</td><td>16%</td></tr><tr class=""><td>Pension for 10 years</td><td>82%</td><td>94%</td><td>39%</td></tr><tr class=""><td>Pension for 30 years</td><td>96%</td><td>110%</td><td>45%</td></tr><tr class=""><td>No indexation (0% step)</td><td>39%</td><td>44%</td><td>39%</td></tr><tr class=""><td>CII step of 15%</td><td>64%</td><td>73%</td><td>40%</td></tr><tr class=""><td>CII step of 30%</td><td>106%</td><td>122%</td><td>42%</td></tr><tr class=""><td>One term</td><td>49%</td><td>56%</td><td>42%</td></tr><tr class=""><td>Three terms</td><td>59%</td><td>68%</td><td>41%</td></tr></tbody></table></div></div>
+</section>
 
 <section class="band lf" id="lifetime"><div class="wrap">
 <h2>5. Results</h2>
@@ -203,7 +204,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="ctrl">
  <div><span class="lb" id="lfT">Terms served</span><div class="seg" id="lfTerms" role="group" aria-labelledby="lfT"></div></div>
  <div><label class="lb" for="lfG">CII step every 5 years: <b id="lfGv"></b></label><input id="lfG" type="range" min="0" max="30" step="0.1" value="24.3"></div>
- <div><span class="lb" id="lfO">Secretariat and other heads (₹1.09 cr a seat)</span><div class="seg" id="lfOvh" role="group" aria-labelledby="lfO"></div></div>
+ <div><span class="lb" id="lfO">Include Lok Sabha Secretariat (₹1.09 cr a seat)</span><div class="seg" id="lfOvh" role="group" aria-labelledby="lfO"></div></div>
  <div><span class="lb" id="lfV">Valuation</span><div class="seg" id="lfView" role="group" aria-labelledby="lfV"></div></div>
  <div><span class="lb" id="lfP">Years on pension</span><div class="seg" id="lfPen" role="group" aria-labelledby="lfP"></div></div>
  <div><span class="lb" id="lfH">Delhi housing <span class="est">estimate, not official</span></span><div class="seg" id="lfHouse" role="group" aria-labelledby="lfH"></div></div>
@@ -237,7 +238,7 @@ footer{font-size:14px;color:var(--mute)}
 
 <section class="band" style="padding-top:0"><div class="wrap">
 <h3 class="sub">5.3 Cost of expansion</h3>
-<p class="brief">Annual cost of moving from 543 seats to the number selected. Running cost per added seat uses either the Members line (₹0.77 crore) or the whole Lok Sabha budget per seat (₹1.86 crore)<sup><a href="#p2">S2</a></sup>. Pensions for the added members begin when they leave office.</p>
+<p class="brief">Annual cost of moving from 543 seats to the number selected. Running cost per added seat is either MP pay and expenses only (₹0.77 crore) or that plus a share of the Lok Sabha Secretariat (₹1.86 crore)<sup><a href="#p2">S2</a></sup>. Pensions for the added members begin when they leave office.</p>
 <div class="calc">
 <div class="ctrl">
 <div><label class="lb" for="seatsIn">Lok Sabha seats: <b id="seatsV"></b></label><input id="seatsIn" type="range" min="543" max="850" step="1" value="824"></div>
@@ -292,19 +293,19 @@ function seats(){const el=document.getElementById("seats");if(!el)return;const N
   const newIdx=new Set();const extra=N-NOW;if(extra>0){const step=N/extra;for(let k=0;k<extra;k++)newIdx.add(Math.floor(k*step+step/2));}
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`+pts.map((p,i)=>`<circle cx="${p[1].toFixed(1)}" cy="${p[2].toFixed(1)}" r="${rr}" fill="${newIdx.has(i)?"#ffb38a":"#ffffff"}" opacity="${newIdx.has(i)?1:.92}"/>`).join("")+
   `<text x="${cx}" y="${cy-40}" text-anchor="middle" fill="#fff" font-family="Mukta,sans-serif" font-weight="800" font-size="54">${N}</text><text x="${cx}" y="${cy-12}" text-anchor="middle" fill="#fff" opacity=".85" font-family="Mukta,sans-serif" font-size="17">seats</text></svg>`;}
-function bars(){const items=[["Grants to local bodies",LB,""],["MPLADS",MPL,"m"],["Whole Lok Sabha budget per seat",WHOLE,""],["Members line per MP",MEM,""]];const max=LB;
+function bars(){const items=[["Grants to local bodies",LB,""],["MPLADS (each MP's fund)",MPL,"m"],["Cost per seat, incl. Secretariat",WHOLE,""],["Cost per MP, pay and expenses",MEM,""]];const max=LB;
   document.getElementById("bars").innerHTML=items.map(([l,v,c])=>`<div class="bar ${c}"><span>${l}</span><div class="tr"><div class="fl" style="width:${Math.max(.6,v/max*100)}%"></div></div><span class="v">₹${crf(v)} cr</span></div>`).join("");}
-function seg(){const el=document.getElementById("basis");el.innerHTML=[["Members line ₹0.77 cr",0],["Whole Lok Sabha ₹1.86 cr",1]].map(([t,i])=>`<button type="button" data-i="${i}" aria-pressed="${st.b===i}">${t}</button>`).join("");
+function seg(){const el=document.getElementById("basis");el.innerHTML=[["MP pay and expenses ₹0.77 cr",0],["Including Secretariat ₹1.86 cr",1]].map(([t,i])=>`<button type="button" data-i="${i}" aria-pressed="${st.b===i}">${t}</button>`).join("");
   el.onclick=e=>{const b=e.target.closest("button");if(b){st.b=+b.dataset.i;calc();}};}
 function calc(){seg();const add=st.seats-NOW,per=st.b?WHOLE:MEM,run=add*per,mp=add*MPL,pen=add*PEN,pop=1210.9e6/st.seats/1e5,time=(1-NOW/st.seats)*100;
   document.getElementById("seatsV").textContent=`${st.seats} (${add>=0?"+":""}${add})`;
   const out=add<=0?[["₹0 cr","No new seats, no new cost",""],["₹5 cr","MPLADS per MP, unchanged",""],[`${pop.toFixed(1)} lakh`,"People per MP (Census 2011)",""]]:[
-    [`₹${crf(run)} cr`,`running cost a year for ${add} additional MPs`,"o"],
-    [`₹${crf(mp)} cr`,`additional MPLADS a year, still ₹5 crore per MP`,""],
-    [`₹${Math.round(run/mp*100)}`,`running cost for every ₹100 of additional MPLADS`,"o"],
-    [`₹${crf(pen)} cr`,`minimum pension a year once this cohort retires, revised with the index`,""],
-    [`${pop.toFixed(1)} lakh`,`people per MP at the 2011 Census, compared with 22.3 lakh now`,""],
-    [`−${Math.round(time)}%`,`floor time per member at the current number of sitting days`,"o"]];
+    [`₹${crf(run)} cr`,`a year to run ${add} more seats`,"o"],
+    [`₹${crf(mp)} cr`,`a year in new MPLADS, still ₹5 crore per MP`,""],
+    [`₹${Math.round(run/mp*100)} per ₹100`,`running cost for every ₹100 of new MPLADS`,"o"],
+    [`₹${crf(pen)} cr`,`a year in minimum pensions once these MPs retire, rising with inflation`,""],
+    [`${pop.toFixed(1)} lakh`,`people per MP (2011 Census), against 22.3 lakh at 543 seats`,""],
+    [`−${Math.round(time)}%`,`speaking time per MP, if the House sits as often as now`,"o"]];
   document.getElementById("out").innerHTML=out.map(([b,s,c])=>`<div><b class="${c}">${b}</b><span>${s}</span></div>`).join("");
   document.getElementById("verdict").innerHTML=add<=0?"Select a seat number above 543 to see the cost of expansion.":
     `Allocated instead to the 543 existing MPs, the same ₹${crf(run+mp)} crore a year would raise each fund to <b>₹${(MPL+(run+mp)/NOW).toFixed(2)} crore</b>, with no new salaries or pensions.`;
@@ -317,8 +318,8 @@ function bestUse(add,run,mp,pen){const T=run+mp,LBY=791493/5,SEC=586.03,REST=NOW
   const rows=[
     ["Expansion as designed",`${add} new MPs with ₹5 crore each (₹${crf(mp)} crore of MPLADS), plus ₹${crf(run)} crore of running costs and lifelong pensions`,pc(mp/T*100),"No. Requires a constitutional amendment; pensions are lifelong.","x"],
     ["Raise MPLADS for the existing 543 MPs",`Each MP's fund rises to ₹${(MPL+T/NOW).toFixed(2)} crore, ${pc(T/REST*100)} of the way back to its 2011 real value of ₹10.4 crore`,"100%","Yes. Annual budget decision.",""],
-    ["Add it to local-body grants",`${(T/LBY*100).toFixed(1)}% more for panchayats and municipalities, about ₹${(T/NOW).toFixed(1)} crore more per constituency a year<sup><a href="#p6">6</a></sup>`,"100%","Yes. Annual budget decision.",""],
-    ["Fund Parliament's capacity; add the rest to MPLADS for the 543",`₹${crf(run)} crore for the House itself, equal to ${pc(run/SEC*100)} of the Secretariat budget<sup><a href="#p2">2</a></sup>, for committee staff and research; ₹${crf(mp)} crore shared among the 543 MPs (₹${(MPL+mp/NOW).toFixed(2)} crore each)`,pc(mp/T*100)+" to development; the remainder to scrutiny","Yes. Annual budget decision.",""]];
+    ["Add it to local-body grants",`${(T/LBY*100).toFixed(1)}% more for panchayats and municipalities, about ₹${(T/NOW).toFixed(1)} crore more per constituency a year<sup><a href="#p6">S6</a></sup>`,"100%","Yes. Annual budget decision.",""],
+    ["Fund Parliament's capacity; add the rest to MPLADS for the 543",`₹${crf(run)} crore for the House itself, equal to ${pc(run/SEC*100)} of the Secretariat budget<sup><a href="#p2">S2</a></sup>, for committee staff and research; ₹${crf(mp)} crore shared among the 543 MPs (₹${(MPL+mp/NOW).toFixed(2)} crore each)`,pc(mp/T*100)+" to development; the remainder to scrutiny","Yes. Annual budget decision.",""]];
   document.getElementById("buTbl").innerHTML=`<thead><tr><th>Option</th><th>What it buys each year</th><th>Share reaching development</th><th>Reversible?</th></tr></thead><tbody>`+
     rows.map(([o,w,d,u,c])=>`<tr class="${c}"><td>${o}</td><td>${w}</td><td class="${/^\d+%$/.test(d)?"n":""}">${d}</td><td>${u}</td></tr>`).join("")+"</tbody>";}
 let ch;function chart(){if(typeof Chart==="undefined"){document.getElementById("erosion").parentNode.insertAdjacentHTML("beforeend",'<div class="fb">Chart library did not load. MPLADS real value: 100 in 2011-12, 47.9 in 2026-27. MP salary: 118.8.</div>');return;}
@@ -341,7 +342,7 @@ bars();calc();chart();
 {
 const MEMB=416.45/543,OVHD=(1009-416.45)/543,REL=0.87;
 const LF={T:6,g:24.3,ov:0,v:0,n:1,h:0};
-const OV=[["On",1],["Off",0]],VW=[["Nominal ₹","nominal rupees"],["Constant 2026-27 ₹","constant 2026-27 rupees"],["Present value at 7%","present value at 7%"]];
+const OV=[["On",1],["Off",0]],VW=[["Rupees as paid","rupees as paid"],["Adjusted for inflation","2026-27 rupees adjusted for inflation"],["Present value at 7%","present value at 7%"]];
 const PY=[10,20,30],HS=[["None",0],["Flat ₹3 lakh/mo",0.36],["Bungalow ₹12 lakh/mo",1.44]];
 function life(T,o){const g=o.g/100,N=PY[o.n],H=HS[o.h][1],ovr=OV[o.ov][1]*OVHD,P=(31000+2500*(5*T-5))*12/1e7,blk=[];
   let mem=0,ovh=0,hse=0,pen=0,fz=0,ix=0;
@@ -366,26 +367,26 @@ function draw(){
   sg("lfHouse",HS.map(x=>x[0]),i=>LF.h===i,i=>LF.h=i);
   document.getElementById("lfGv").textContent=`+${LF.g.toFixed(1)}%`;
   const all=[1,2,3,4,5,6].map(T=>life(T,LF)),s=all[LF.T-1],cross=all.find(r=>r.tot>r.fz),pl=s.T>1?"s":"",vn=VW[LF.v][1];
-  const parts=[`${f1(s.mem)} Members line`,LF.ov===0?`${f1(s.ovh)} Secretariat and other heads`:"",LF.h?`${f1(s.hse)} housing (estimate)`:"",`${f1(s.pen)} pension`].filter(Boolean).join(", ");
+  const parts=[`${f1(s.mem)} pay and expenses in office`,LF.ov===0?`${f1(s.ovh)} share of the Secretariat`:"",LF.h?`${f1(s.hse)} housing (estimate)`:"",`${f1(s.pen)} pension`].filter(Boolean).join(", ");
   document.getElementById("lfKpis").innerHTML=[
-    [f1(s.tot),`Lifetime cost: ${s.T} term${pl} and ${PY[LF.n]} years of pension (${parts})`,""],
-    [f1(s.fz),`Cumulative MPLADS at ₹5 crore a year; about ${f1(s.rl)} at the 2014-25 average release rate of 87%`,""],
-    [`${s.pf.toFixed(0)}%`,`Lifetime cost as a share of the MPLADS this MP can spend (${s.pr.toFixed(0)}% of the amount actually released)`,s.pf>100?"o":""],
-    [`${s.pi.toFixed(0)}%`,`The same share if MPLADS had been raised with inflation like MP pay (a fund of ${f1(s.ix)})`,""]
+    [f1(s.tot),`What a ${s.T}-term MP costs the public, including ${PY[LF.n]} years of pension: ${parts}`,""],
+    [f1(s.fz),`MPLADS this MP can spend over ${s.T} term${pl} at ₹5 crore a year. About ${f1(s.rl)} is actually released, at the 87% average`,""],
+    [`${s.pf.toFixed(0)}%`,`Cost as a share of that fund (${s.pr.toFixed(0)}% of what is actually released)`,s.pf>100?"o":""],
+    [`${s.pi.toFixed(0)}%`,`Cost as a share of the fund if MPLADS had risen with inflation like MP pay (${f1(s.ix)})`,""]
   ].map(([b,t,c])=>`<div><b class="${c}">${b}</b><span>${t}</span></div>`).join("");
   const est=LF.h?" These figures include an estimated housing cost for which there is no official source.":"";
   document.getElementById("lfVerdict").innerHTML=(cross?
-    `<b>At these settings, cost exceeds cumulative MPLADS from term ${cross.T}.</b> `:
-    `<b>At these settings, no tenure costs more than the MPLADS it directs.</b> `)+
-    `A ${s.T}-term MP costs ${f1(s.tot)} in ${vn}, equal to ${s.pf.toFixed(0)}% of cumulative MPLADS. With MPLADS indexed on the same basis as pay, the ratio would be ${s.pi.toFixed(0)}%.${est}`;
+    `<b>At these settings, the cost passes the fund from term ${cross.T}.</b> `:
+    `<b>At these settings, the cost stays below the fund for every career length.</b> `)+
+    `A ${s.T}-term MP costs ${f1(s.tot)} in ${vn}, which is ${s.pf.toFixed(0)}% of the MPLADS they can spend. If MPLADS had risen with inflation like MP pay, it would be ${s.pi.toFixed(0)}%.${est}`;
   document.getElementById("lfBlkT").textContent=`Figure 2. Cost per five-year block for ${s.T} term${pl} and ${PY[LF.n]} years of pension, ₹ crore.`;
   document.getElementById("lfTnote").textContent=`₹ crore, ${vn}.${LF.h?" Includes estimated housing.":""}`;
-  document.getElementById("lfTbl").innerHTML=`<thead><tr><th>Terms</th><th>In office</th><th>Pension</th><th>Lifetime cost</th><th>MPLADS</th><th>Cost ÷ MPLADS</th><th>÷ released</th><th>÷ indexed</th></tr></thead><tbody>`+
+  document.getElementById("lfTbl").innerHTML=`<thead><tr><th>Terms</th><th>Cost in office</th><th>Pension</th><th>Total cost</th><th>MPLADS</th><th>Cost as % of MPLADS</th><th>% of released</th><th>% if indexed</th></tr></thead><tbody>`+
     all.map(r=>`<tr class="${r.T===LF.T?"sel":""}"><td>${r.T}</td><td>${(r.mem+r.ovh+r.hse).toFixed(1)}</td><td>${r.pen.toFixed(1)}</td><td>${r.tot.toFixed(1)}</td><td>${r.fz.toFixed(1)}</td><td class="${r.pf>100?"hot":""}">${r.pf.toFixed(0)}%</td><td>${r.pr.toFixed(0)}%</td><td>${r.pi.toFixed(0)}%</td></tr>`).join("")+"</tbody>";
   if(!hasChart)return;
   const c={mem:css("--green"),ovh:css("--och"),hse:css("--hse"),pen:css("--pen"),mpl:css("--mpl")},small=innerWidth<520,on=i=>i===LF.T-1;
   Chart.defaults.color=css("--mute");Chart.defaults.font.family="Mukta, system-ui, sans-serif";Chart.defaults.borderColor=css("--line");
-  const L=[["Members line","mem"],["Secretariat and other heads","ovh"],["Housing (estimate)","hse"],["Pension","pen"]].filter(([,k])=>(k!=="ovh"||LF.ov===0)&&(k!=="hse"||LF.h));
+  const L=[["MP pay and expenses","mem"],["Secretariat share","ovh"],["Housing (estimate)","hse"],["Pension","pen"]].filter(([,k])=>(k!=="ovh"||LF.ov===0)&&(k!=="hse"||LF.h));
   const ds=L.map(([label,k])=>({label,data:all.map(r=>r[k]),backgroundColor:all.map((r,i)=>on(i)?c[k]:fade(c[k])),stack:"cost"}));
   ds.push({label:"MPLADS (frozen ₹5 cr a year)",data:all.map(r=>r.fz),backgroundColor:all.map((r,i)=>on(i)?c.mpl:fade(c.mpl)),stack:"mpl"});
   const labels=all.map(r=>small?`${r.T}T`:`${r.T} term${r.T>1?"s":""}`),anim={duration:matchMedia("(prefers-reduced-motion: reduce)").matches?0:300};
