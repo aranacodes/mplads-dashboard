@@ -8,7 +8,7 @@ This project compares the public cost of a Lok Sabha seat with the Member of Par
 
 ## Key result
 
-Over a six-term career with 20 years of pension, the public cost of a seat equals 71 to 88 paise for every rupee of MPLADS the member is entitled to direct (whole Lok Sabha budget per seat, constant and nominal 2026-27 rupees). In 2026-27 alone the ratio is 37 paise. It rises over a career because MP pay and pension are revised every five years in line with the Cost Inflation Index by statute, while MPLADS has been fixed at ₹5 crore since 2011-12. On the narrower Members line the six-term ratio is 31 to 41 paise. If MPLADS were indexed like pay, the base-case ratio would be 41 paise rather than 88.
+Over six terms and 20 years of pension, one Lok Sabha seat costs the public about ₹131 crore, against ₹150 crore of MPLADS its member can direct: 88% of the fund in nominal terms, or 71% after adjusting for inflation (whole Lok Sabha budget per seat). In 2026-27 alone the figure is 37% (₹1.86 crore against ₹5 crore). It rises over a career because MP pay and pension are revised every five years in line with the Cost Inflation Index by statute, while MPLADS has been fixed at ₹5 crore since 2011-12. On the narrower Members line the six-term figure is 31% to 41%. If MPLADS were indexed like pay, the base case would be 41% rather than 88%.
 
 ## Methodology in brief
 
@@ -23,7 +23,7 @@ Year t = 0 is 2026-27. Amounts are in ₹ crore.
 3. Pension after T terms: 31,000 + 2,500 × (5T − 5) rupees a month (Section 8A), paid for N years (default 20) and revised with the same step. Sources S11, S12.
 4. MPLADS: 5 in each year in office, not indexed (S3). Comparators: released at 87% (S13), and a counterfactual indexed like pay.
 5. Valuation: nominal; constant 2026-27 rupees, deflating by (1 + g)^(t / 5); present value at 7% a year.
-6. Ratio: R = (cost in office + pension) / MPLADS, read as paise per rupee.
+6. Ratio: R = (cost in office + pension) / MPLADS, reported as a percentage.
 7. Historical series: deflated by the CBDT Cost Inflation Index (2001-02 = 100). Years before 2001-02 chain the old series at 2001-02 (426 = 100); 1998-99 and 1999-00 are interpolated and flagged.
 8. Expansion to S seats: running cost (S − 543) × c, added MPLADS (S − 543) × 5.
 
