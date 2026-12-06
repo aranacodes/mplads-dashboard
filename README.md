@@ -1,10 +1,19 @@
-# The cost of an MP and the MP's development fund
+# Paying for representatives, not for what they can do
 
 Policy analysis, December 2026. Author: Anu Raj Rana
 
-This project compares the public cost of a Lok Sabha seat with the Member of Parliament Local Area Development Scheme (MPLADS), the ₹5 crore a year each MP can direct to development works, over a full parliamentary career. It also estimates the annual cost of the proposed expansion of the Lok Sabha to about 824 seats under the Constitution (132nd Amendment) Bill, 2026.
+## Research question
 
-`index.html` is the analysis with an interactive dashboard. The data and the script that produce every figure are in `data/` and `model/`.
+When the Indian state funds its MPs, does it prioritise the number and upkeep of representatives over their capacity to deliver development to their constituents?
+
+The analysis answers four sub-questions, each matched to one part of the dashboard in `index.html`:
+
+1. How much development money does an MP control? (MPLADS against other public money spent in a constituency)
+2. What does it cost to keep an MP, compared with that amount? (lifetime cost of a seat against the MPLADS it carries)
+3. Why has the gap narrowed since 2011? (MP pay indexed to inflation by statute since 2018; MPLADS fixed in cash since 2011-12)
+4. What does the Lok Sabha expansion add to each side, and what else could the same money buy?
+
+The comparison matters for what it reveals about allocation. Both quantities are set by Parliament: the cost of maintaining members is protected against inflation by law, while the only budget an MP directs personally is not. The Constitution (132nd Amendment) Bill, 2026 adds about 281 seats on the same terms.
 
 ## Key result
 
