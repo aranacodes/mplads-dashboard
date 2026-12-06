@@ -1,6 +1,6 @@
 # The cost of an MP and the MP's development fund
 
-Policy analysis, December 2026. Author: [Name]
+Policy analysis, December 2026. Author: Anu Raj Rana
 
 This project compares the public cost of a Lok Sabha seat with the Member of Parliament Local Area Development Scheme (MPLADS), the ₹5 crore a year each MP can direct to development works, over a full parliamentary career. It also estimates the annual cost of the proposed expansion of the Lok Sabha to about 824 seats under the Constitution (132nd Amendment) Bill, 2026.
 
